@@ -30,7 +30,7 @@ export const projects: Project[] = [
         icon: '🖥️',
         techStack: ['Next.js 16', 'React 19', 'TypeScript', 'Express 5', 'Mongoose', 'MongoDB', 'JWT', 'Tailwind CSS 4', 'React Query', 'Zod', 'Framer Motion'],
         role: 'Full Stack Developer',
-        demo: 'https://omniware-web.vercel.app/',
+        demo: 'https://omniware.lk',
         features: [
             'Storefront: shop by category, product detail, cart & checkout',
             'Custom PC builder requests (BuildRequest API)',
@@ -110,7 +110,7 @@ export const projects: Project[] = [
         icon: '🌶️',
         techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'Tailwind CSS'],
         role: 'Full Stack Developer',
-        demo: 'https://ceylon-spice-hub.vercel.app/',
+        demo: 'https://ceylonspicehub.lk/',
         image: '/images/projects/spicehub.png',
         gallery: [
             '/images/projects/spicehub.png',

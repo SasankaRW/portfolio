@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 import RetroModal from '@/components/RetroModal';
+import RetroWindow from '@/components/RetroWindow';
+import FolderIcon from '@/components/FolderIcon';
 
 import Image from 'next/image';
 
@@ -67,81 +69,98 @@ export default function DesignsPage() {
   };
 
   return (
-    <div className="section">
-      <div className="section-header">
-        <h1 className="section-title">&gt; DESIGNS.EXE</h1>
-        <p className="section-subtitle">Design Portfolio Gallery</p>
-      </div>
-
-      <div className="terminal-container" style={{ marginBottom: '2rem' }}>
-        <div className="terminal-header">
-          <span className="terminal-prompt">C:\DESIGNS&gt;</span>
-          <span className="text-muted">filter --category {activeCategory}</span>
+    <div className="archive-page">
+      <div className="animate-fade-in">
+        <div className="archive-topbar">
+          <div>
+            <h1 className="archive-topbar-title">&gt; DESIGN_ARCHIVE</h1>
+            <p className="archive-topbar-sub">Flyers, product labels, and UI/UX design work</p>
+          </div>
+          <div className="archive-status">
+            <span className="archive-status-dot" />
+            <span className="text-green">{designItems.length} FILES INDEXED</span>
+          </div>
         </div>
 
-        {/* Category Filter Buttons */}
-        <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-          {categories.map(cat => (
-            <button
+        <div className="archive-folder-row">
+          {categories.map((cat) => (
+            <FolderIcon
               key={cat}
-              className={`retro-btn ${activeCategory === cat ? 'retro-btn-primary' : ''}`}
+              label={cat === 'All' ? `ALL (${designItems.length})` : `${cat.toUpperCase()} (${designItems.filter((i) => i.category === cat).length})`}
               onClick={() => setActiveCategory(cat)}
-              style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}
-            >
-              {cat}
-            </button>
+              className={activeCategory === cat ? 'folder-icon--active' : ''}
+            />
           ))}
         </div>
-      </div>
 
-      <div ref={gridRef} className="gallery-grid">
-        {filteredItems.map((item) => (
-          <div
-            key={item.id}
-            className="gallery-item"
-            onClick={() => setSelectedDesign(item)}
-            style={{ opacity: 0 }}
-          >
-            <div className="crt-thumb" style={{
-              aspectRatio: '4/3',
-              background: 'var(--bg-section)',
-            }}>
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                style={{ objectFit: 'cover' }}
-              />
+        <div className="archive-main">
+          <div className="terminal-container stagger-enter" style={{ opacity: 0, animationDelay: '100ms' }}>
+            <div className="terminal-header">
+              <span className="terminal-prompt">C:\DESIGNS&gt;</span>
+              <span className="text-muted">filter --category {activeCategory}</span>
             </div>
-            <div className="gallery-item-overlay">
-              <span style={{ color: 'var(--accent-primary)', fontSize: '0.875rem' }}>
-                VIEW DESIGN
-              </span>
-            </div>
-            <div style={{
-              padding: '0.75rem',
-              borderTop: '1px solid var(--border-color)',
-              background: 'var(--bg-card)'
-            }}>
-              <p style={{
-                fontSize: '0.875rem',
-                color: 'var(--text-primary)',
-                margin: 0,
-                fontWeight: 600
-              }}>
-                {item.title}
-              </p>
-              <p style={{
-                fontSize: '0.75rem',
-                color: 'var(--text-muted)',
-                margin: '0.25rem 0 0 0'
-              }}>
-                {item.category}
-              </p>
-            </div>
+            <p className="catalog-terminal-text">
+              {filteredItems.length} item(s) found. Select any thumbnail to open the full-size viewer.
+            </p>
           </div>
-        ))}
+
+          <RetroWindow
+            title={`${activeCategory.replace('/', '_').toUpperCase()}.DIR`}
+            shouldAnimate={false}
+            className="stagger-enter"
+            style={{ opacity: 0, animationDelay: '200ms' }}
+          >
+            <div ref={gridRef} className="gallery-grid">
+              {filteredItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="gallery-item"
+                  onClick={() => setSelectedDesign(item)}
+                  style={{ opacity: 0 }}
+                >
+                  <div className="crt-thumb" style={{
+                    aspectRatio: '4/3',
+                    background: 'var(--bg-section)',
+                  }}>
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
+                  <div className="gallery-item-overlay">
+                    <span style={{ color: 'var(--accent-primary)', fontSize: '0.875rem' }}>
+                      VIEW DESIGN
+                    </span>
+                  </div>
+                  <div style={{
+                    padding: '0.75rem',
+                    borderTop: '1px solid var(--border-color)',
+                    background: 'var(--bg-card)'
+                  }}>
+                    <p style={{
+                      fontSize: '0.875rem',
+                      color: 'var(--text-primary)',
+                      margin: 0,
+                      fontWeight: 600
+                    }}>
+                      {item.title}
+                    </p>
+                    <p style={{
+                      fontSize: '0.75rem',
+                      color: 'var(--text-muted)',
+                      margin: '0.25rem 0 0 0'
+                    }}>
+                      {item.category}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </RetroWindow>
+        </div>
       </div>
 
       {/* Zoom Modal */}
@@ -191,5 +210,3 @@ export default function DesignsPage() {
     </div>
   );
 }
-
-

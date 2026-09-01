@@ -2,14 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 import anime from 'animejs';
-import ProjectCard from '@/components/ProjectCard';
-import { tools } from '@/data/projects';
 import Link from 'next/link';
+import ProjectCard from '@/components/ProjectCard';
+import RetroWindow from '@/components/RetroWindow';
+import { tools } from '@/data/projects';
 
 export default function ToolsPage() {
   const gridRef = useRef<HTMLDivElement>(null);
-  const sourceAvailableCount = tools.filter((tool) => tool.github).length;
-  const releaseReadyCount = tools.filter((tool) => tool.demo).length;
 
   useEffect(() => {
     if (gridRef.current) {
@@ -26,65 +25,48 @@ export default function ToolsPage() {
   }, []);
 
   return (
-    <div className="catalog-page">
+    <div className="archive-page">
       <div className="animate-fade-in">
-        <section className="retro-window catalog-hero">
-          <div className="retro-window-content">
-            <div className="catalog-hero-grid">
-              <div className="catalog-hero-copy">
-                <span className="catalog-eyebrow">Utility Directory</span>
-                <div className="section-header" style={{ marginBottom: 0 }}>
-                  <Link href="/projects" className="project-back-btn project-back-btn--visible catalog-back-link">
-                    ← Back to Projects
-                  </Link>
-                  <h1 className="section-title">&gt; TOOLS.EXE</h1>
-                  <p className="section-subtitle">Useful utilities and automation tools with the same portfolio catalog layout</p>
-                </div>
-                <p className="catalog-hero-text">
-                  A focused library of practical tools, from browser-first utilities to downloadable automation helpers.
-                </p>
-              </div>
+        <Link href="/projects" className="project-back-btn project-back-btn--visible archive-back-link">
+          ← Back to Projects
+        </Link>
 
-              <div className="catalog-stat-grid">
-                <div className="catalog-stat-card">
-                  <span className="catalog-stat-value">{tools.length}</span>
-                  <span className="catalog-stat-label">Total Tools</span>
-                </div>
-                <div className="catalog-stat-card">
-                  <span className="catalog-stat-value">{sourceAvailableCount}</span>
-                  <span className="catalog-stat-label">Source Available</span>
-                </div>
-                <div className="catalog-stat-card">
-                  <span className="catalog-stat-value">{releaseReadyCount}</span>
-                  <span className="catalog-stat-label">Live Or Downloadable</span>
-                </div>
-              </div>
-            </div>
+        <div className="archive-topbar">
+          <div>
+            <h1 className="archive-topbar-title">&gt; TOOL_ARCHIVE</h1>
+            <p className="archive-topbar-sub">Utilities and automation helpers, browser-first and downloadable</p>
           </div>
-        </section>
-
-        <div className="terminal-container catalog-terminal">
-          <div className="terminal-header">
-            <span className="terminal-prompt">C:\TOOLS&gt;</span>
-            <span className="text-muted">list --all --detailed</span>
+          <div className="archive-status">
+            <span className="archive-status-dot" />
+            <span className="text-green">{tools.length} TOOLS INDEXED</span>
           </div>
-          <p className="catalog-terminal-text">
-            {tools.length} tool(s) ready to explore. Open a card for the full feature set, stack, and release links.
-          </p>
         </div>
 
-        <div ref={gridRef} className="catalog-card-grid">
-          {tools.map((tool) => (
-            <ProjectCard
-              key={tool.id}
-              project={tool}
-              href={`/tools/${tool.slug}`}
-            />
-          ))}
+        <div className="archive-main">
+          <div className="terminal-container stagger-enter" style={{ opacity: 0, animationDelay: '100ms' }}>
+            <div className="terminal-header">
+              <span className="terminal-prompt">C:\TOOLS&gt;</span>
+              <span className="text-muted">list --all --detailed</span>
+            </div>
+            <p className="catalog-terminal-text">
+              {tools.length} tool(s) ready to explore. Open a card for the full feature set, stack, and release links.
+            </p>
+          </div>
+
+          <RetroWindow
+            title="TOOLS.DIR"
+            shouldAnimate={false}
+            className="stagger-enter"
+            style={{ opacity: 0, animationDelay: '200ms' }}
+          >
+            <div ref={gridRef} className="catalog-card-grid" style={{ marginBottom: 0 }}>
+              {tools.map((tool) => (
+                <ProjectCard key={tool.id} project={tool} href={`/tools/${tool.slug}`} />
+              ))}
+            </div>
+          </RetroWindow>
         </div>
       </div>
     </div>
   );
 }
-
-

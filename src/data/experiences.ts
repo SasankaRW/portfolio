@@ -9,6 +9,17 @@ export interface Experience {
 
 export const experiences: Experience[] = [
     {
+        id: 'exp-0',
+        company: 'DirectFN Sri Lanka',
+        role: 'Software Engineer',
+        duration: 'Aug 2026 – Present',
+        description: 'Full-time software engineering role based in Malabe, Sri Lanka.',
+        responsibilities: [
+            'Working on-site with the DirectFN engineering team',
+            'Developing and maintaining Java-based systems',
+        ],
+    },
+    {
         id: 'exp-1',
         company: 'Zebra Technologies',
         role: 'Software Engineer Intern',

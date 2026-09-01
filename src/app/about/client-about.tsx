@@ -9,6 +9,7 @@ import { experiences } from '@/data/experiences';
 export default function AboutPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const skillCategories = Object.entries(skills);
+  const totalSkills = skillCategories.reduce((sum, [, items]) => sum + items.length, 0);
 
   useEffect(() => {
     if (containerRef.current) {
@@ -78,38 +79,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-main-grid">
-        <RetroWindow title="SYSTEM_BIO" className="about-panel">
-          <div className="about-bio-list">
-            {bio.points.map((point) => (
-              <div key={point} className="about-bio-item">
-                <span className="about-bio-bullet">&gt;</span>
-                <span>{point}</span>
-              </div>
-            ))}
-          </div>
-        </RetroWindow>
-
-        <RetroWindow title="INSTALLED_MODULES" className="about-panel">
-          <div className="about-skill-groups">
-            {skillCategories.map(([category, items]) => (
-              <div key={category} className="about-skill-group">
-                <div className="about-skill-group-header">
-                  <span className="about-skill-group-name">{category}</span>
-                  <span className="about-skill-group-count">{items.length}</span>
-                </div>
-                <div className="about-chip-list">
-                  {items.map((skill) => (
-                    <span key={skill} className="about-chip">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </RetroWindow>
-      </section>
+      <div className="terminal-container about-terminal">
+        <div className="terminal-header">
+          <span className="terminal-prompt">C:\ABOUT&gt;</span>
+          <span className="text-muted">whoami --verbose</span>
+        </div>
+        <p className="text-muted" style={{ fontSize: '0.875rem', margin: 0 }}>
+          Identity verified — {experiences.length} roles indexed · {totalSkills} technologies loaded · {achievements.length} achievements logged.
+        </p>
+      </div>
 
       <section className="about-content-grid">
         <RetroWindow title="EXECUTION_LOG" className="about-panel">
@@ -134,6 +112,26 @@ export default function AboutPage() {
         </RetroWindow>
 
         <div className="about-side-stack">
+          <RetroWindow title="INSTALLED_MODULES" className="about-panel">
+            <div className="about-skill-groups">
+              {skillCategories.map(([category, items]) => (
+                <div key={category} className="about-skill-group">
+                  <div className="about-skill-group-header">
+                    <span className="about-skill-group-name">{category}</span>
+                    <span className="about-skill-group-count">{items.length}</span>
+                  </div>
+                  <div className="about-chip-list">
+                    {items.map((skill) => (
+                      <span key={skill} className="about-chip">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </RetroWindow>
+
           <RetroWindow title="SYSTEM_SPECS" className="about-panel">
             <div className="about-education-list">
               {education.map((edu) => (
