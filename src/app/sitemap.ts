@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { tools, projects } from '@/data/projects'
+import { ofKind } from '@/data/items'
 import { getSiteUrl } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/designs',
         '/research',
         '/contact',
+        '/building',
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
@@ -37,5 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
     }))
 
-    return [...staticRoutes, ...toolRoutes, ...projectRoutes]
+    // In-progress projects
+    const buildingRoutes = ofKind('Building').map((item) => ({
+        url: `${baseUrl}/building/${item.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+    }))
+
+    return [...staticRoutes, ...toolRoutes, ...projectRoutes, ...buildingRoutes]
 }

@@ -1,5 +1,5 @@
-// @ts-nocheck
 /* eslint-disable */
+// @ts-nocheck
 /* Canvas drawing ported as-is from the approved preview (docs/design/library-preview/a3.js). */
 import { fitCanvas } from '@/lib/canvas';
 import { prefersReduced } from '@/lib/useReducedMotion';

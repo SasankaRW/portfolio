@@ -15,7 +15,7 @@ export function ProfileCard() {
   const path = useRef<SVGPathElement>(null);
   const morph = useRef({ from: 1 as ShapeKind, to: 1 as ShapeKind, i: 0, t0: 0 });
 
-  useEffect(() => { setT(colomboNow()); const id = setInterval(() => setT(colomboNow()), 20000); return () => clearInterval(id); }, []);
+  useEffect(() => { const tick = () => setT(colomboNow()); const first = setTimeout(tick, 0), id = setInterval(tick, 20000); return () => { clearTimeout(first); clearInterval(id); }; }, []);
 
   const next = (now: number) => { const m = morph.current; m.from = m.to; m.i = (m.i + 1) % CYCLE.length; m.to = CYCLE[m.i]; m.t0 = now; };
   useFrame(now => {

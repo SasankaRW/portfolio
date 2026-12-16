@@ -10,7 +10,7 @@ export function Reveal({ as: Tag = 'section', className = '', children, id }: { 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (prefersReduced() || !('IntersectionObserver' in window)) { setIn(true); return; }
+    if (prefersReduced() || !('IntersectionObserver' in window)) return; // CSS already shows everything under reduced motion
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setIn(true); io.disconnect(); } }, { threshold: 0.08 });
     io.observe(el);
     return () => io.disconnect();

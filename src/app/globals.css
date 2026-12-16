@@ -36,9 +36,10 @@
 .wrap{max-width:1240px;margin:0 auto;padding:12px 40px 120px}
 @media (max-width:899px){.wrap{padding:8px 16px 100px}.btn{height:44px;padding:0 18px}}
 /* switch off the old theme's grid wallpaper and glow on the new design */
-body.lib{background:var(--bg);background-image:none;animation:none;font-family:var(--f-flex),system-ui,sans-serif;line-height:1.45;overflow-x:clip}
+body.lib{margin:0;background:var(--bg);background-image:none;animation:none;font-family:var(--f-flex),system-ui,sans-serif;line-height:1.45;overflow-x:clip}
 body.lib::before{content:none}
 .lib ::selection{background:rgba(168,200,255,.3);color:inherit;text-shadow:none}
 /* hidden amber terminal mode (type "amber") */
 body.lib.amber{--bg:#050505;--s2:#110e09;--s3:#18140c;--s4:#211b10;--ink:#ffe6b3;--dim:#d8b77a;--mute:#9a804f;--acc:#ffb000;--onacc:#2b1d00;--pri:#3c2e12;--onpri:#ffd98a;--sec:#2a2416;--onsec:#f3dfb4;--ter:#3a2a10;--onter:#ffe0a8;--ok:#2a3a10;--onok:#e6f5a0;--line:#3c2e12}
 body.lib.amber :is(h1,h2,h3){font-family:var(--f-vt),monospace!important;font-weight:400!important;letter-spacing:0!important;font-stretch:100%!important}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}

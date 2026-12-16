@@ -10,7 +10,7 @@ const MISSING = ['/projects/nope', '/building/nope', '/tools/nope'];
 
 const env = { ...process.env, RESEND_API_KEY: process.env.RESEND_API_KEY || 're_local_build_placeholder' };
 const server = spawn('npx', ['next', 'start', '-p', '3100'], { shell: true, env, stdio: 'ignore' });
-const stop = () => { try { process.platform === 'win32' ? execSync(`taskkill /PID ${server.pid} /T /F`, { stdio: 'ignore' }) : server.kill(); } catch {} };
+const stop = () => { try { if (process.platform === 'win32') execSync(`taskkill /PID ${server.pid} /T /F`, { stdio: 'ignore' }); else server.kill(); } catch {} };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 let up = false;

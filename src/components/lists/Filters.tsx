@@ -8,7 +8,9 @@ export function useFilter(options: string[]) {
   const [f, setF] = useState(options[0]);
   useEffect(() => {
     const v = new URLSearchParams(location.search).get('filter');
-    if (v && options.includes(v)) setF(v);
+    if (!v || !options.includes(v)) return;
+    const id = setTimeout(() => setF(v), 0);
+    return () => clearTimeout(id);
   }, [options]);
   const choose = (v: string) => {
     setF(v);

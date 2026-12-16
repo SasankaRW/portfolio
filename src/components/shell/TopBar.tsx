@@ -44,7 +44,6 @@ export function TopBar() {
     return () => removeEventListener('keydown', key);
   }, []);
 
-  useEffect(() => { setMenu(false); setSearch(false); }, [path]);
 
   const current = (href: string) => path === href || path.startsWith(href + '/');
 
@@ -62,8 +61,8 @@ export function TopBar() {
       </header>
       {menu && (
         <div className={s.sheet}>
-          <Link href="/"><Icon name="home" />Home</Link>
-          {NAV.map(n => <Link key={n.href} href={n.href} aria-current={current(n.href) ? 'page' : undefined}><Icon name={n.icon} />{n.label}</Link>)}
+          <Link href="/" onClick={() => setMenu(false)}><Icon name="home" />Home</Link>
+          {NAV.map(n => <Link key={n.href} href={n.href} onClick={() => setMenu(false)} aria-current={current(n.href) ? 'page' : undefined}><Icon name={n.icon} />{n.label}</Link>)}
           <a className={s.sheetCta} href={LINKEDIN} target="_blank" rel="noopener">Say hello</a>
         </div>
       )}

@@ -1,5 +1,5 @@
-// @ts-nocheck
 /* eslint-disable */
+// @ts-nocheck
 /* Playable demos and the Argus orbit, ported as-is from the approved preview (docs/design/library-preview). */
 import { fitCanvas } from '@/lib/canvas';
 import { prefersReduced } from '@/lib/useReducedMotion';

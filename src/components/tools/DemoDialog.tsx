@@ -39,13 +39,12 @@ function SenderDemo() {
   const [sent, setSent] = useState<{ text: string; time: string }[]>([]);
   useEffect(() => {
     if (left === null) return;
-    if (left === 0) {
+    const id = setTimeout(() => {
+      if (left > 1) { setLeft(left - 1); return; }
       const d = new Date();
       setSent(x => [...x, { text: msg || 'Hello', time: `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}` }]);
       setLeft(null);
-      return;
-    }
-    const id = setTimeout(() => setLeft(l => (l ?? 1) - 1), 1000);
+    }, 1000);
     return () => clearTimeout(id);
   }, [left, msg]);
   return (

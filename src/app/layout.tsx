@@ -1,31 +1,9 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Press_Start_2P, VT323 } from "next/font/google";
-import "./legacy.css";
 import "./globals.css";
-import { flex, mono, vt323 as vtLocal, symbols } from "./fonts";
+import { flex, mono, vt323, symbols } from "./fonts";
 import { TopBar } from "@/components/shell/TopBar";
 import { Footer } from "@/components/shell/Footer";
 
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-});
-
-const vt323 = VT323({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-vt323",
-  display: "swap",
-});
-
-const pressStart2P = Press_Start_2P({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-press-start-2p",
-  display: "swap",
-});
 import { DEFAULT_OG_IMAGE, getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -102,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlexMono.variable} ${vt323.variable} ${pressStart2P.variable} ${flex.variable} ${mono.variable} ${vtLocal.variable} ${symbols.variable}`}>
+    <html lang="en" className={`${flex.variable} ${mono.variable} ${vt323.variable} ${symbols.variable}`}>
       <body className="lib">
         <a href="#main-content" className="skip">Skip to content</a>
         <TopBar />
