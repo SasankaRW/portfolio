@@ -15,5 +15,5 @@ export function Reveal({ as: Tag = 'section', className = '', children, id }: { 
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref as never} id={id} className={`${s.rv} ${inView ? s.in : ''} ${className}`}>{children}</Tag>;
+  return <Tag ref={ref as never} id={id} className={`${s.rv} ${inView ? `${s.in} is-in` : ''} ${className}`}>{children}</Tag>;
 }

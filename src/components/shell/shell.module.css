@@ -42,7 +42,7 @@
 .foot{max-width:1240px;margin:0 auto;padding:26px 40px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
 @media (max-width:899px){
   .bar{height:64px;padding:0 16px}
-  .links,.search span,.search kbd,.cta{display:none}
+  .links,.search span:not(:global(.ms)),.search kbd,.cta{display:none}
   .search{margin-left:auto;width:44px;padding:0;justify-content:center}
   .menuBtn{display:grid!important;place-items:center;width:44px;height:44px;border-radius:99px;border:1px solid var(--line)!important}
   .overlay{padding-top:80px}
