@@ -1,0 +1,60 @@
+/* Item pages: projects, tools and Building now. */
+.dt{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.main{display:grid;gap:34px}
+.main h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.shot{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--s3);display:grid;place-items:center}
+.ico{aspect-ratio:21/9}
+.play{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0f0f13;border:1px solid var(--line)}
+.livetag{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:6px;background:var(--ok);color:var(--onok);font-size:13px;font-weight:700;padding:5px 11px;border-radius:9px;z-index:3}
+.livetag :global(.ms){font-size:16px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--dim);font-size:15.5px;line-height:1.45}
+.ticks :global(.ms){font-size:18px;color:#7ee29a;margin-top:2px}
+.two{grid-template-columns:1fr 1fr;gap:10px 24px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumb{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--s3);border:1px solid var(--line)}
+.prose{color:var(--dim);line-height:1.65;max-width:760px}
+.prose p{margin:0 0 12px}
+.prose h4{color:var(--ink);font-size:17px;margin:18px 0 8px}
+.prose ul{list-style:disc;margin:0 0 12px;padding-left:20px}
+.prose strong{color:var(--ink)}
+.faq details{background:var(--s2);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:8px}
+.faq summary{font-weight:650;cursor:pointer}
+.faq p{color:var(--dim);margin-top:8px}
+.side{position:sticky;top:96px}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.acts{display:grid;gap:8px}
+.acts :global(.btn){width:100%}
+.note{font-size:14px;color:var(--mute)}
+.kv{margin:18px 0 0}
+.kv>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;text-align:right}
+.mw{padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.mw small{color:var(--mute);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--s4);color:var(--dim);font-size:13px;font-weight:650}
+.more{margin-top:64px}
+.moreHd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.moreHd h2{font-size:28px;font-weight:850}
+.seeAll{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-weight:650;font-size:14.5px}
+/* full QR tool */
+.qr{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;background:var(--ok);border:1px solid rgba(182,242,195,.15);border-radius:var(--r-lg);padding:28px;color:#c7ecd0}
+.qrForm{display:grid;gap:14px}
+.qrForm small{display:block;font-size:13px;margin-bottom:6px}
+.qrForm input:not([type=color]):not([type=file]){width:100%;height:50px;border-radius:16px;background:rgba(0,0,0,.25);border:0;outline:0;padding:0 16px;color:#fff;font-size:15.5px}
+.qrColors{display:flex;gap:14px}
+.qrColors input{width:64px;height:44px;border:0;border-radius:12px;background:none;padding:0;cursor:pointer}
+.file{position:relative}
+.file span{display:flex;align-items:center;gap:10px;height:50px;border-radius:16px;border:1px dashed rgba(182,242,195,.4);padding:0 16px;color:#fff}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.qrBtns{display:flex;gap:10px;flex-wrap:wrap}
+.qrBtns :global(.btn-fill){background:#b6f2c3;color:#0a2e16}
+.qrCanvas{width:340px!important;height:340px!important;border-radius:22px;background:#fff}
+@media (max-width:899px){
+  .dt,.qr{grid-template-columns:1fr}
+  .side{position:static;order:-1}
+  .two{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .play{aspect-ratio:4/5}
+  .qrCanvas{width:100%!important;height:auto!important;aspect-ratio:1;max-width:320px;margin:0 auto}
+}
