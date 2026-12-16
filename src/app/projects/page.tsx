@@ -1,33 +1,15 @@
-import type { Metadata } from 'next';
-import ProjectsClient from './client-projects';
-import ErrorBoundary from '@/components/ErrorBoundary';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { pageMeta } from '@/lib/meta';
+import { workItems } from '@/data/items';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { ProjectBrowser } from '@/components/lists/Browsers';
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Selected software projects including web apps, tools, and systems engineering work.',
-  alternates: {
-    canonical: '/projects',
-  },
-  openGraph: {
-    title: 'Projects',
-    description: 'Selected software projects including web apps, tools, and systems engineering work.',
-    type: 'website',
-    url: '/projects',
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Projects',
-    description: 'Selected software projects including web apps, tools, and systems engineering work.',
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export const metadata = pageMeta('Projects', 'Selected software projects including web apps, tools, and systems engineering work.', '/projects');
 
 export default function ProjectsPage() {
   return (
-    <ErrorBoundary>
-      <ProjectsClient />
-    </ErrorBoundary>
+    <div className="wrap">
+      <PageHeader crumbs={[{ label: 'Projects' }]} title="Projects" lede="Sites, apps and hardware I’ve built for clients and teams. Four of them run right on this site." />
+      <ProjectBrowser items={workItems()} />
+    </div>
   );
 }

@@ -1,33 +1,15 @@
-import type { Metadata } from 'next';
-import DesignsClient from './client-designs';
-import ErrorBoundary from '@/components/ErrorBoundary';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { pageMeta } from '@/lib/meta';
+import { ofKind } from '@/data/items';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { DesignBrowser } from '@/components/lists/Browsers';
 
-export const metadata: Metadata = {
-  title: 'Designs',
-  description: 'Design work, UI explorations, and visual concepts.',
-  alternates: {
-    canonical: '/designs',
-  },
-  openGraph: {
-    title: 'Designs',
-    description: 'Design work, UI explorations, and visual concepts.',
-    type: 'website',
-    url: '/designs',
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Designs',
-    description: 'Design work, UI explorations, and visual concepts.',
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export const metadata = pageMeta('Designs', 'Design work, UI explorations, and visual concepts.', '/designs');
 
 export default function DesignsPage() {
   return (
-    <ErrorBoundary>
-      <DesignsClient />
-    </ErrorBoundary>
+    <div className="wrap">
+      <PageHeader crumbs={[{ label: 'Designs' }]} title="Designs" lede="Flyers for basketball events, product labels for Ceylon Spice Hub, and app screens." />
+      <DesignBrowser items={ofKind('Design')} />
+    </div>
   );
 }
