@@ -3,9 +3,8 @@ import { IBM_Plex_Mono, Press_Start_2P, VT323 } from "next/font/google";
 import "./legacy.css";
 import "./globals.css";
 import { flex, mono, vt323 as vtLocal, symbols } from "./fonts";
-import Navigation from "@/components/Navigation";
-import ScanlineOverlay from "@/components/ScanlineOverlay";
-import ScrollToTop from "@/components/ScrollToTop";
+import { TopBar } from "@/components/shell/TopBar";
+import { Footer } from "@/components/shell/Footer";
 
 const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600", "700"],
@@ -27,9 +26,6 @@ const pressStart2P = Press_Start_2P({
   variable: "--font-press-start-2p",
   display: "swap",
 });
-import { SoundProvider } from "@/context/SoundContext";
-import { ThemeProvider } from "@/context/ThemeContext";
-import KonamiEasterEgg from "@/components/KonamiEasterEgg";
 import { DEFAULT_OG_IMAGE, getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -89,12 +85,12 @@ const jsonLd = {
       "url": siteUrl,
       "sameAs": [
         "https://github.com/SasankaRW",
-        "https://www.linkedin.com/in/sasanka-wakkumbura"
+        "https://linkedin.com/in/sasankaravindu"
       ],
       "jobTitle": "Software Engineer",
       "worksFor": {
         "@type": "Organization",
-        "name": "Freelance"
+        "name": "DirectFN Sri Lanka"
       }
     }
   ]
@@ -107,24 +103,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${ibmPlexMono.variable} ${vt323.variable} ${pressStart2P.variable} ${flex.variable} ${mono.variable} ${vtLocal.variable} ${symbols.variable}`}>
-      <body className="antialiased">
-        <ThemeProvider>
-          <SoundProvider>
-            <KonamiEasterEgg />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only fixed top-0 left-0 z-[1002] p-4 bg-[var(--bg-section)] text-[var(--accent-primary)] border border-[var(--accent-primary)] outline-none"
-            >
-              Skip to content
-            </a>
-            <Navigation />
-            <ScrollToTop />
-            <main id="main-content" className="main-content">
-              {children}
-            </main>
-            <ScanlineOverlay enabled={true} />
-          </SoundProvider>
-        </ThemeProvider>
+      <body className="lib">
+        <a href="#main-content" className="skip">Skip to content</a>
+        <TopBar />
+        <main id="main-content">{children}</main>
+        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

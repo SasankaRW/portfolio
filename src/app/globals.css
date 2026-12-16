@@ -22,3 +22,4 @@
 @keyframes lib-pulse{0%{box-shadow:0 0 0 0 rgba(126,226,154,.55)}70%{box-shadow:0 0 0 10px rgba(126,226,154,0)}100%{box-shadow:0 0 0 0 rgba(126,226,154,0)}}
 @keyframes lib-blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lib *,.lib *::before,.lib *::after{animation:none!important;transition:none!important}}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:12px;font-weight:650}.skip:focus{top:12px}
