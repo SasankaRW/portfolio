@@ -25,7 +25,7 @@ export function DesignGrid({ items }: { items: Item[] }) {
         {items.map((d, i) => (
           <button key={d.slug} id={d.slug} className={s.dcard} onClick={() => setOpen(i)} aria-label={`Open ${d.name}`}>
             {d.image && <Image src={d.image} alt="" fill sizes="(max-width: 899px) 50vw, 20vw" style={{ objectFit: 'cover' }} />}
-            <span>{d.name}</span>
+            <span data-hover-label>{d.name}</span>
           </button>
         ))}
       </div>
