@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGE } from '@/lib/site';
-import { getContributions, getReleases } from '@/lib/github';
+import { getContributions, getReleases, getRepos } from '@/lib/github';
+import { HoopGame } from '@/components/extras/HoopGame';
+import { GitHubTile } from '@/components/extras/GitHubTile';
+import { Story } from '@/components/extras/Story';
+import { Secrets } from '@/components/extras/Secrets';
 import { Reveal } from '@/components/ui/Reveal';
 import { IntroTile, type LiveItem } from '@/components/home/IntroTile';
 import { ProfileCard } from '@/components/home/ProfileCard';
@@ -20,7 +24,7 @@ export const metadata: Metadata = {
 export const revalidate = 21600;
 
 export default async function HomePage() {
-  const [releases, contributions] = await Promise.all([getReleases(), getContributions()]);
+  const [releases, contributions, repos] = await Promise.all([getReleases(), getContributions(), getRepos()]);
   const latest = releases.find(r => r.item === 'argus');
   const live: LiveItem[] = [
     ...(latest ? [{ text: `${latest.title} released`, href: '/building/argus' }] : []),
@@ -37,7 +41,11 @@ export default async function HomePage() {
         <FactStrip />
         <PathTile />
         <WinsTile />
+        <div className={s.hoopCell}><HoopGame /></div>
+        <div className={s.ghCell}><GitHubTile contributions={contributions} repos={repos} /></div>
       </Reveal>
+      <Story />
+      <Secrets />
     </div>
   );
 }

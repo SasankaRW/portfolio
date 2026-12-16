@@ -122,3 +122,6 @@
   .tl small{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){.tl li{opacity:1;translate:0 0}.tl::before{scale:1 1}}
+.hoopCell{grid-column:1/6;grid-row:5}
+.ghCell{grid-column:6/13;grid-row:5}
+@media (max-width:899px){.hoopCell,.ghCell{grid-column:1/-1;grid-row:auto}}
