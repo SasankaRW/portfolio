@@ -49,3 +49,18 @@ describe('getReleases', () => {
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 });
+
+describe('release titles', () => {
+  test('Auto typer releases get a readable title, not the file name', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => url.includes('/typer/')
+      ? [{ name: 'typer.exe', tag_name: 'v0.1.0', published_at: '2025-12-08T19:00:00Z', html_url: 'u' }]
+      : [] })));
+    const r = await getReleases();
+    expect(r.find(x => x.item === 'auto-typer')!.title).toBe('Auto typer 0.1.0');
+  });
+  test('the snapshot already uses the readable title', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('down')));
+    const r = await getReleases();
+    expect(r.find(x => x.item === 'auto-typer')!.title).toBe('Auto typer 0.1.0');
+  });
+});

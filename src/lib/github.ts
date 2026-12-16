@@ -63,7 +63,7 @@ export async function getReleases(): Promise<Release[]> {
   const lists = await Promise.all(Object.entries(RELEASE_REPOS).map(async ([repo, item]) => {
     try {
       const r: { name?: string; tag_name: string; published_at: string; html_url: string }[] = await getJSON(`https://api.github.com/repos/${USER}/${repo}/releases?per_page=20`);
-      return r.map(x => ({ title: x.name || x.tag_name, date: x.published_at.slice(0, 10), href: x.html_url, item }));
+      return r.map(x => ({ title: item === 'auto-typer' ? `Auto typer ${x.tag_name.replace(/^v/, '')}` : x.name || x.tag_name, date: x.published_at.slice(0, 10), href: x.html_url, item }));
     } catch {
       return snapshot.releases.filter(x => x.item === item);
     }
