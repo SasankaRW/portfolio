@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Press_Start_2P, VT323 } from "next/font/google";
+import "./legacy.css";
 import "./globals.css";
+import { flex, mono, vt323 as vtLocal, symbols } from "./fonts";
 import Navigation from "@/components/Navigation";
 import ScanlineOverlay from "@/components/ScanlineOverlay";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -104,7 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlexMono.variable} ${vt323.variable} ${pressStart2P.variable}`}>
+    <html lang="en" className={`${ibmPlexMono.variable} ${vt323.variable} ${pressStart2P.variable} ${flex.variable} ${mono.variable} ${vtLocal.variable} ${symbols.variable}`}>
       <body className="antialiased">
         <ThemeProvider>
           <SoundProvider>

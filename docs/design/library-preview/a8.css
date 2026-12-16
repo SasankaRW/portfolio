@@ -1,0 +1,24 @@
+/* ---- more alive ---- */
+.A .tprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.A .tnav{position:sticky}
+.A .live2{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 10px 0 12px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(168,200,255,.18);font-size:14px;font-weight:600;color:#dbe6fb;overflow:hidden;transition:border-radius .35s var(--e),background .2s}
+.A .live2:hover{border-radius:12px;background:rgba(0,0,0,.4)}
+.A .live2 i{width:8px;height:8px;border-radius:9px;background:#7ee29a;animation:pulse 2s infinite;flex:none}
+.A .live2 .ms{font-size:16px;color:var(--acc)}
+.A #livet{display:inline-block}
+.A #livet.in{animation:tick .55s var(--e)}
+@keyframes tick{from{opacity:0;translate:0 12px}}
+.A #clk .col{animation:blink 1s steps(1) infinite;margin:0 1px}
+.A .art span{transition:transform .5s var(--e)}
+/* cards rise one after another when a section appears */
+.A .rv .grid>*,.A .rv .bgrid>*,.A .rv .tbento>*,.A .rv .rel>*,.A .rv .dgrid>*,.A .rv .stack>*{opacity:0;translate:0 26px;transition:opacity .7s var(--e),translate .7s var(--e)}
+.A .rv.in .grid>*,.A .rv.in .bgrid>*,.A .rv.in .tbento>*,.A .rv.in .rel>*,.A .rv.in .dgrid>*,.A .rv.in .stack>*{opacity:1;translate:0 0}
+.A .rv.in :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*:nth-child(2){transition-delay:.08s}
+.A .rv.in :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*:nth-child(3){transition-delay:.16s}
+.A .rv.in :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*:nth-child(4){transition-delay:.24s}
+.A .rv.in :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*:nth-child(5){transition-delay:.32s}
+.A .rv.in :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*:nth-child(n+6){transition-delay:.4s}
+/* buttons feel springy */
+.A .btn:active,.A .sf:active,.A .sn:active{scale:.97}
+.A .btn,.A .sf,.A .sn{transition:border-radius .35s var(--e),background .2s,scale .2s var(--e)}
+@media(prefers-reduced-motion:reduce){.A .rv :is(.grid,.bgrid,.tbento,.rel,.dgrid,.stack)>*{opacity:1;translate:0 0}.A #clk .col,.A #livet.in{animation:none}}
