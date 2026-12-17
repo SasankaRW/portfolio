@@ -4,13 +4,13 @@ import { flex, mono, vt323, symbols } from "./fonts";
 import { TopBar } from "@/components/shell/TopBar";
 import { Footer } from "@/components/shell/Footer";
 
-import { DEFAULT_OG_IMAGE, getSiteUrl } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_NAME, TITLE_TEMPLATE, getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "SAS.GRID.SYS",
-    template: "%s | SAS.GRID.SYS"
+    default: SITE_NAME,
+    template: TITLE_TEMPLATE
   },
   description: "Sasanka Wakkumbura's personal portfolio showcasing work experience, projects, research, and design work.",
   keywords: ["portfolio", "developer", "software engineer", "Sasanka Wakkumbura", "web development"],
@@ -26,17 +26,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SAS.GRID.SYS",
+    title: SITE_NAME,
     description: "Sasanka Wakkumbura's personal portfolio showcasing work experience, projects, research, and design work.",
     url: getSiteUrl(),
-    siteName: "SAS.GRID.SYS",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SAS.GRID.SYS",
+    title: SITE_NAME,
     description: "Sasanka Wakkumbura's personal portfolio.",
     images: [DEFAULT_OG_IMAGE],
   },

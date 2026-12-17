@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { DEFAULT_OG_IMAGE, SITE_NAME } from '@/lib/site';
 import { getContributions, getReleases, getRepos } from '@/lib/github';
 import { HoopGame } from '@/components/extras/HoopGame';
 import { GitHubTile } from '@/components/extras/GitHubTile';
@@ -27,11 +27,11 @@ const SPOT = ['sentinel-resq', 'basketball-scoreboard', 'omniware-web', 'rfid-tr
 const DESCRIPTION = 'Sasanka Wakkumbura, software engineer in Sri Lanka: free tools, projects, research and designs, plus what he is building now.';
 
 export const metadata: Metadata = {
-  title: 'SAS.GRID.SYS',
+  title: { absolute: SITE_NAME },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
-  openGraph: { title: 'SAS.GRID.SYS', description: DESCRIPTION, type: 'website', url: '/', images: [DEFAULT_OG_IMAGE] },
-  twitter: { card: 'summary_large_image', title: 'SAS.GRID.SYS', description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  openGraph: { title: SITE_NAME, description: DESCRIPTION, type: 'website', url: '/', images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title: SITE_NAME, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
 };
 
 export const revalidate = 21600;
