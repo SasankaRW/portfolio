@@ -22,6 +22,8 @@ export function TopBar() {
   const [menu, setMenu] = useState(false);
   const [searchOpen, setSearch] = useState(false);
   const prog = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null), pill = useRef<HTMLElement>(null);
+  const [hover, setHover] = useState<string | null>(null);
 
   useEffect(() => {
     const on = () => {
@@ -46,14 +48,30 @@ export function TopBar() {
 
 
   const current = (href: string) => path === href || path.startsWith(href + '/');
+  const active = NAV.find(n => current(n.href))?.href;
+  const target = hover ?? active;
+
+  /* The pill slides to the link you point at, and back to the page you are on. */
+  useEffect(() => {
+    const place = () => {
+      const p = pill.current, a = target ? navRef.current?.querySelector<HTMLElement>(`a[href="${target}"]`) : null;
+      if (!p || !a) return;
+      p.style.left = `${a.offsetLeft}px`;
+      p.style.width = `${a.offsetWidth}px`;
+    };
+    place();
+    addEventListener('resize', place);
+    return () => removeEventListener('resize', place);
+  }, [target]);
 
   return (
     <>
       <header className={`${s.bar} ${scrolled ? s.sc : ''}`}>
         <i ref={prog} className={s.prog} aria-hidden="true" />
         <Link href="/" className={s.logo} aria-label="Home"><span className={s.lg}>SG</span><span className={s.name}>Sasanka Ravindu</span></Link>
-        <nav className={s.links} aria-label="Sections">
-          {NAV.map(n => <Link key={n.href} href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</Link>)}
+        <nav ref={navRef} className={s.links} aria-label="Sections" onMouseLeave={() => setHover(null)}>
+          <i ref={pill} className={s.pill} data-pill data-on={!!target} aria-hidden="true" />
+          {NAV.map(n => <Link key={n.href} href={n.href} aria-current={current(n.href) ? 'page' : undefined} data-under={n.href === target || undefined} onMouseEnter={() => setHover(n.href)} onFocus={() => setHover(n.href)} onBlur={() => setHover(null)}>{n.label}</Link>)}
         </nav>
         <button className={s.search} onClick={() => setSearch(true)} aria-label="Search everything"><Icon name="search" /><span>Search</span><kbd>/</kbd></button>
         <a className={s.cta} href={LINKEDIN} target="_blank" rel="noopener">Say hello</a>

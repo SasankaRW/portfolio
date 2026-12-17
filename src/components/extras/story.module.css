@@ -96,4 +96,5 @@
 @media (prefers-reduced-motion:reduce){
   .story *,.story *::before,.story *::after{animation:none!important;transition:none!important}
   .hops .hop{opacity:1!important}
+  .st .s1,.st .s2{display:none}
 }

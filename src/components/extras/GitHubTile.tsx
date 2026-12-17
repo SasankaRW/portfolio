@@ -1,5 +1,6 @@
 import type { Contributions, Repo } from '@/lib/github';
 import { Icon } from '@/components/ui/Icon';
+import { CountUp } from '@/components/home/CountUp';
 import { GITHUB } from '@/data/links';
 import s from './extras.module.css';
 
@@ -16,7 +17,7 @@ export function GitHubTile({ contributions, repos }: { contributions: Contributi
     <div className={s.gh}>
       <div className={s.ghTop}>
         <span className={s.gico}><Icon name="code" /></span>
-        <div><b>{contributions.total.toLocaleString()} contributions</b><small>on GitHub in the last year</small></div>
+        <div><b><CountUp n={contributions.total} /> contributions</b><small>on GitHub in the last year</small></div>
         <a className={s.ghLink} href={GITHUB} target="_blank" rel="noopener">SasankaRW<Icon name="arrow_forward" /></a>
       </div>
       <div className={s.cal} aria-label="Activity over the last six months">
