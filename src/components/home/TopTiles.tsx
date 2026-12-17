@@ -31,7 +31,7 @@ export function FactStrip() {
 export function PathTile() {
   return (
     <div className={`${s.tile} ${s.path}`}>
-      <div className={s.th}><h2>My path</h2><Link href="#story" className={s.ghost}>Play my story<Icon name="arrow_downward" /></Link></div>
+      <div className={s.th}><h2>My path</h2><Link href="#story" className={s.ghost}>See my story<Icon name="arrow_downward" /></Link></div>
       <ol className={s.tl} data-tl>
         {milestones.map((m, i) => (
           <li key={m.title} style={{ ['--i' as string]: i }} className={i === milestones.length - 1 ? s.cur : ''}>

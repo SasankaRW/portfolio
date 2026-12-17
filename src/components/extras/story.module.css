@@ -1,0 +1,99 @@
+/* My story, starting from now. Every animation here is CSS and stops under reduced motion. */
+.story{margin-top:120px;scroll-margin-top:90px}
+.title{font-size:clamp(34px,3.4vw,48px);font-weight:800;letter-spacing:-.03em;font-stretch:115%;line-height:1;margin-bottom:24px}
+.story h3{font-stretch:118%;letter-spacing:-.02em;line-height:1.05;font-size:20px;font-weight:750}
+.story p{margin:0}
+
+.now{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 28px;border-radius:var(--r-xl);background:var(--s2)}
+.head h3{font-size:clamp(24px,3vw,34px);font-weight:850}
+.when{font-size:14px;color:var(--mute);margin-bottom:4px!important}
+.clock{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--s3);font-size:14px;color:var(--dim)}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--onok);animation:lib-pulse 2s infinite}
+
+.thread{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px;min-height:280px;transition:border-radius .5s var(--e)}
+.thread:hover{border-radius:var(--r-xs)}
+.k{font-size:13px;font-weight:650;opacity:.85}
+.thread p{font-size:15px;line-height:1.5;opacity:.92;max-width:440px}
+.meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.meta span{font-size:12.5px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.22)}
+.scene{width:100%;height:96px;display:block;margin:4px 0 6px}
+.lbl{font-family:var(--f-flex),sans-serif}
+.t1{grid-column:span 7;background:var(--pri);color:var(--onpri)}
+.t2{grid-column:span 5;background:var(--ter);color:var(--onter)}
+.t3{grid-column:span 5;background:var(--ok);color:var(--onok)}
+.t4{grid-column:span 7;background:var(--sec);color:var(--onsec)}
+.t5{grid-column:1/-1;background:var(--gold);color:var(--ongold);min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.t5 p{max-width:none}
+
+/* Day job: three sample orders going New, Working, Filled */
+.blot{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
+.ord{display:grid;grid-template-columns:46px 96px minmax(0,1fr) 78px;align-items:center;gap:12px;padding:7px 10px;border-radius:14px;background:rgba(0,0,0,.2);font-size:13px}
+.mono{font-family:var(--f-mono),monospace}
+.side{font-size:12px;font-weight:700;text-align:center;padding:2px 0;border-radius:99px;background:rgba(182,242,195,.18);color:#b6f2c3}
+.sell{background:rgba(255,180,171,.18);color:#ffb4ab}
+.track{height:6px;border-radius:6px;background:rgba(213,227,255,.15);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;background:var(--acc);transform-origin:left;animation:fillo 6s var(--e) infinite var(--d)}
+.st{position:relative;height:22px}
+.st span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:99px;font-size:12px;font-weight:650;opacity:0}
+.st .s1{background:rgba(213,227,255,.15);animation:k1 6s infinite var(--d)}
+.st .s2{background:#d5e3ff;color:#06305f;animation:k2 6s infinite var(--d)}
+.st .s3{background:#b6f2c3;color:#0b3a1c;opacity:1;animation:k3 6s infinite var(--d)}
+@keyframes fillo{0%,25%{transform:scaleX(0)}80%,100%{transform:scaleX(1)}}
+@keyframes k1{0%,22%{opacity:1}26%,100%{opacity:0}}
+@keyframes k2{0%,22%{opacity:0}26%,78%{opacity:1}82%,100%{opacity:0}}
+@keyframes k3{0%,78%{opacity:0}82%,100%{opacity:1}}
+
+/* Scenes */
+.dash{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.orb{transform-origin:60px 48px;animation:spin 9s linear infinite}
+.orbB{animation-duration:14s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan{animation:scan 2.6s var(--e) infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(70px)}}
+.cell{animation:cellp 3s ease-in-out infinite}
+@keyframes cellp{50%{opacity:.25}}
+.bell{transform-box:fill-box;transform-origin:50% 10%;animation:ring 3.2s var(--e) infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(14deg)}74%{transform:rotate(-12deg)}82%{transform:rotate(6deg)}}
+.stack rect{animation:stackin 3.2s var(--e) infinite}
+@keyframes stackin{0%,15%{transform:translateY(-26px);opacity:0}35%,85%{transform:none;opacity:1}100%{opacity:0}}
+
+/* How I got here */
+.path{margin-top:14px;padding:26px 28px;border-radius:var(--r-xl);background:var(--s2)}
+.pathTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pathTop span{font-size:14px;color:var(--mute)}
+.rail{position:relative;height:0;margin:28px 0 0;border-top:3px dashed var(--s4)}
+.runner{position:absolute;top:-7.5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--acc);animation:run 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes run{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.hops{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hop{background:var(--bg);color:var(--c);border-radius:var(--r-md);padding:18px 16px;display:flex;flex-direction:column;gap:6px;transition:border-radius .5s var(--e)}
+.hop:hover{border-radius:14px}
+.hop svg{width:40px;height:40px;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.hop:hover svg{transform:rotate(-12deg) scale(1.15)}
+.hop b{font-size:30px;font-weight:850;font-stretch:125%;line-height:1;margin-top:6px}
+.hop h4{margin:0;font-size:15px;font-weight:750;color:var(--ink)}
+.hop p{font-size:13px;line-height:1.4;color:var(--dim)}
+.hop:last-child{outline:2px solid var(--acc);outline-offset:3px}
+.hops:not(.in) .hop{opacity:0}
+.hops.in .hop{animation:rise .9s var(--e) both;animation-delay:calc(var(--i) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.9)}}
+.beam{animation:beam 1.8s ease-in-out infinite alternate}
+@keyframes beam{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+.spin2{transform-origin:24px 24px;animation:spin 6s linear infinite}
+
+@media (max-width:900px){
+  .t1,.t2,.t3,.t4{grid-column:span 12}
+  .hops{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rail{display:none}
+}
+@media (max-width:600px){
+  .hops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ord{grid-template-columns:42px minmax(0,1fr) 74px}
+  .ord .track{display:none}
+  .head,.path{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .story *,.story *::before,.story *::after{animation:none!important;transition:none!important}
+  .hops .hop{opacity:1!important}
+}

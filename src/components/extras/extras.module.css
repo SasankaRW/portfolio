@@ -1,4 +1,4 @@
-/* Hoop, GitHub tile, story, secrets. */
+/* Hoop, GitHub tile, secrets. */
 .hoop{position:relative;min-height:320px;height:100%;border-radius:var(--r-lg);overflow:hidden;background:#3a2016;border:1px solid rgba(255,171,115,.15)}
 .hoop canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .hl{position:absolute;left:20px;bottom:14px;font-size:16px;color:#ffcfb0;pointer-events:none}
@@ -21,20 +21,6 @@
 .lang{width:9px;height:9px;border-radius:9px;background:#8a8d9c;display:inline-block}
 .langPython{background:#3572a5}.langJavaScript{background:#f1e05a}.langTypeScript{background:#3178c6}
 
-.story{height:360vh;position:relative;margin:40px calc(50% - 50vw) 0}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:90px 0 40px}
-.sh{display:flex;align-items:center;gap:18px;padding:0 max(40px,calc((100vw - 1240px)/2 + 40px))}
-.sh h2{font-size:clamp(36px,3.6vw,54px);font-weight:850;font-stretch:115%}
-.prog{flex:1;height:6px;border-radius:9px;background:var(--s3);overflow:hidden;max-width:420px}
-.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px}
-.sh span{font:500 14px var(--f-mono);color:var(--mute)}
-.strack{display:flex;gap:18px;padding:0 max(40px,calc((100vw - 1240px)/2 + 40px));will-change:transform;flex:1;max-height:620px}
-.chap{flex:none;width:min(78vw,1000px);border-radius:36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
-.ct{padding:44px;display:flex;flex-direction:column;gap:14px}
-.yr{font-size:clamp(60px,6.4vw,104px);font-weight:900;font-stretch:125%;line-height:.85}
-.chap h3{font-size:clamp(26px,2.4vw,36px);color:#fff;font-weight:850}
-.chap p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.85);max-width:440px}
-.chap canvas{width:100%;height:100%;min-height:300px}
 
 .toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:90;background:#e2e2e9;color:#1c1c21;border-radius:20px;padding:14px 20px;font-weight:650;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:toastIn .6s var(--e)}
 .toast :global(.ms){color:#573e5c}
@@ -46,13 +32,5 @@
 
 @media (max-width:899px){
   .repos{grid-template-columns:1fr}
-  .story{height:380vh}
-  .pin{padding:90px 0 60px}
-  .sh,.strack{padding:0 16px}
-  .chap{width:84vw;grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .ct{padding:24px 22px 0}
-  .yr{font-size:64px}
-  .chap p{font-size:15px}
-  .chap canvas{min-height:180px}
 }
-@media (prefers-reduced-motion:reduce){.story{height:auto}.pin{position:static;height:auto}.strack{overflow-x:auto;transform:none!important}.cal i{scale:1}.conf{display:none}}
+@media (prefers-reduced-motion:reduce){.cal i{scale:1}.conf{display:none}}
