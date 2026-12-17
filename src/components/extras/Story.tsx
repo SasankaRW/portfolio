@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { colomboNow } from '@/lib/colombo';
-import { prefersReduced } from '@/lib/useReducedMotion';
+import { prefersReduced, useReducedMotion } from '@/lib/useReducedMotion';
 import { PATH, SAMPLE_ORDERS, type PathIcon } from '@/data/now';
 import s from './story.module.css';
 
@@ -112,10 +112,12 @@ const CELLS: [number, number, number, boolean?][] = [
 
 function Path() {
   const ref = useRef<HTMLOListElement>(null);
-  const [inView, setIn] = useState(false);
+  const reduced = useReducedMotion();
+  const [seen, setSeen] = useState(false);
+  const inView = seen || reduced;
   useEffect(() => {
-    if (prefersReduced() || !('IntersectionObserver' in window)) { setIn(true); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setIn(true); io.disconnect(); } }, { threshold: 0.3 });
+    if (prefersReduced() || !('IntersectionObserver' in window)) return; // shown via `reduced`, or by CSS
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { threshold: 0.3 });
     io.observe(ref.current!);
     return () => io.disconnect();
   }, []);
