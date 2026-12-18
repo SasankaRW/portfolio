@@ -6,6 +6,7 @@ import { GitHubTile } from '@/components/extras/GitHubTile';
 import { Story } from '@/components/extras/Story';
 import { Secrets } from '@/components/extras/Secrets';
 import { Reveal } from '@/components/ui/Reveal';
+import { Room } from '@/components/room/Room';
 import { IntroTile, type LiveItem } from '@/components/home/IntroTile';
 import { ProfileCard } from '@/components/home/ProfileCard';
 import { FactStrip, PathTile, WinsTile } from '@/components/home/TopTiles';
@@ -48,6 +49,7 @@ export default async function HomePage() {
   ];
   return (
     <div className="wrap">
+      <Room />
       <Reveal className={s.bento}>
         <IntroTile live={live} />
         <ProfileCard />
