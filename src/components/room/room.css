@@ -422,3 +422,10 @@
 .sg-room .ac i{width:.45cqw;height:.45cqw;border-radius:50%}.sg-room .ac i.g{background:#b6f2c3}.sg-room .ac i.b{background:#a8c8ff}.sg-room .ac i.p{background:#c9b8ff}
 .sg-room .ac svg{width:100%;height:.9cqw}.sg-room .ac svg path{fill:none;stroke:#c9b8ff;stroke-width:1.5;vector-effect:non-scaling-stroke}
 @media (prefers-reduced-motion:reduce){.sg-room .rt{stroke-dashoffset:0}.sg-room .mv{left:70%;top:23.3%}}
+.sg-room .poster .nm{display:block;margin:0}
+/* phones: zoom into the middle of the room (name, monitor, desk) instead of shrinking everything */
+.sg-room .stage{container-type:inline-size}
+@media (max-width:600px){
+.sg-room .rwrap{overflow:hidden;border-radius:24px}
+.sg-room .stage{width:168%;margin-left:-19%;border-radius:0}
+}

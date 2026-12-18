@@ -20,3 +20,7 @@ test('objects in the room link to parts of the site', () => {
   expect(href(/research/i)).toBe('/research');
   expect(href(/tools you can use/i)).toBe('/tools');
 });
+test('the name in the room is the page heading', () => {
+  render(<Room />);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Sasanka');
+});

@@ -7,8 +7,7 @@ import { Story } from '@/components/extras/Story';
 import { Secrets } from '@/components/extras/Secrets';
 import { Reveal } from '@/components/ui/Reveal';
 import { Room } from '@/components/room/Room';
-import { IntroTile, type LiveItem } from '@/components/home/IntroTile';
-import { ProfileCard } from '@/components/home/ProfileCard';
+import { HelloStrip, type LiveItem } from '@/components/home/HelloStrip';
 import { FactStrip, PathTile, WinsTile } from '@/components/home/TopTiles';
 import s from '@/components/home/home.module.css';
 import x from '@/components/sections/sections.module.css';
@@ -51,8 +50,7 @@ export default async function HomePage() {
     <div className="wrap">
       <Room />
       <Reveal className={s.bento}>
-        <IntroTile live={live} />
-        <ProfileCard />
+        <HelloStrip live={live} />
         <FactStrip />
         <PathTile />
         <WinsTile />

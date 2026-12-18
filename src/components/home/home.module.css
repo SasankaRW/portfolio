@@ -125,3 +125,11 @@
 .hoopCell{grid-column:1/6;grid-row:5}
 .ghCell{grid-column:6/13;grid-row:5}
 @media (max-width:899px){.hoopCell,.ghCell{grid-column:1/-1;grid-row:auto}}
+/* hello strip under the room */
+.hello{grid-column:1/-1;grid-row:1/3;background:#13203a;border-color:rgba(168,200,255,.14);padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.helloAsk{display:flex;flex-direction:column;gap:12px}
+.helloAsk .ask{margin-top:0}
+.helloSide{display:flex;flex-direction:column;gap:20px;justify-content:center;height:100%}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.facts dt{font-size:13px;color:#a9b8d6}.facts dd{margin:2px 0 0;font-weight:650;color:var(--ink)}
+@media (max-width:899px){.hello{grid-row:auto;grid-template-columns:1fr;padding:22px}.facts{grid-template-columns:1fr 1fr}}
