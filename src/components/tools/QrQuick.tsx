@@ -9,7 +9,7 @@ const SWATCHES = ['#0b0b0e', '#244777', '#573e5c', '#1f4d2e'];
 
 /* A quick QR code that builds out from the centre as you type. Runs only in the browser. */
 export function QrQuick({ title = 'QR generator', detailsHref }: { title?: string; detailsHref?: string }) {
-  const [text, setText] = useState('https://sasgrid.online');
+  const [text, setText] = useState('https://thesasgrid.com');
   const [fg, setFg] = useState(SWATCHES[0]);
   const cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {

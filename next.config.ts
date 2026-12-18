@@ -2,13 +2,13 @@ import type { NextConfig } from "next";
 
 function normalizeSiteUrl(raw: string): string {
   const trimmed = raw.trim();
-  if (!trimmed) return "https://sasgrid.online";
+  if (!trimmed) return "https://thesasgrid.com";
   const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
   const url = new URL(withScheme);
   return `${url.protocol}//${url.host}`;
 }
 
-const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://sasgrid.online");
+const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://thesasgrid.com");
 const canonicalHost = new URL(siteUrl).host;
 const wwwHost = canonicalHost.startsWith("www.") ? canonicalHost : `www.${canonicalHost}`;
 

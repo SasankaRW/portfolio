@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = 'https://sasgrid.online';
+export const DEFAULT_SITE_URL = 'https://thesasgrid.com';
 export const DEFAULT_OG_IMAGE = '/images/ui/prototype.png';
 export const SITE_NAME = 'sas.grid · Sas’s library';
 export const SITE_SHORT = 'sas.grid';
@@ -17,7 +17,7 @@ function normalizeSiteUrl(raw: string): string {
 }
 
 /**
- * Returns the canonical site origin, e.g. "https://sasgrid.online".
+ * Returns the canonical site origin, e.g. "https://thesasgrid.com".
  * Configure via NEXT_PUBLIC_SITE_URL (recommended) or SITE_URL.
  */
 export function getSiteUrl(): string {

@@ -29,7 +29,7 @@ export interface Item {
 }
 
 export const GH = 'https://github.com/SasankaRW';
-export const SITE = 'https://sasgrid.online';
+export const SITE = 'https://thesasgrid.com';
 
 /* Screenshots, galleries and questions come from the existing project data, so there is one source for them. */
 const legacy = [...projects, ...tools];

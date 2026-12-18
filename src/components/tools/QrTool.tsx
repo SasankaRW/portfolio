@@ -6,7 +6,7 @@ import s from '@/components/item/item.module.css';
 
 /* The full QR tool: text, colours, an optional logo in the middle, and a sharp PNG download. Nothing leaves the browser. */
 export function QrTool() {
-  const [text, setText] = useState('https://sasgrid.online');
+  const [text, setText] = useState('https://thesasgrid.com');
   const [fg, setFg] = useState('#000000');
   const [bg, setBg] = useState('#ffffff');
   const [logo, setLogo] = useState<HTMLImageElement | null>(null);
