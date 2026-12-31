@@ -95,7 +95,7 @@ export function initDesk(root, DATA, leave) {
       w.style.top = 92 + k * 34 + 'px';
       root.append(w);
       w.addEventListener('pointerdown', e => e.target.closest('.wb') || up(w));
-      w.innerHTML = `<div class="tb"><span>${file}</span><div class="wb"><button data-w="min" title="Minimise" aria-label="Minimise">_</button><button data-w="max" title="Make bigger" aria-label="Make bigger">□</button><button data-w="x" title="Close" aria-label="Close">×</button></div></div><div class="ct"></div>`;
+      w.innerHTML = `<div class="tb"><span>${file}</span><div class="wb"><button data-w="min" title="Minimise" aria-label="Minimise"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10"/></svg></button><button data-w="max" title="Make bigger" aria-label="Make bigger"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button><button data-w="x" title="Close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div></div><div class="ct"></div>`;
       w.querySelector('[data-w=min]').onclick = e => {
         e.stopPropagation();
         w.hidden = true;
