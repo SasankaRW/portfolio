@@ -2,7 +2,7 @@
 // Usage: npm run build && node scripts/check-routes.mjs
 import { spawn, execSync } from 'node:child_process';
 
-const OK = ['/', '/about', '/projects', '/tools', '/tools/qr-generator', '/research', '/designs', '/contact', '/building', '/robots.txt', '/sitemap.xml',
+const OK = ['/', '/about', '/projects', '/tools', '/tools/qr-generator', '/research', '/designs', '/contact', '/building', '/room', '/robots.txt', '/sitemap.xml',
   ...['omniware-web', 'island-safaris', 'ceylon-spice-hub', 'basketball-scoreboard', 'medinvent-connect', 'rfid-tracker', 'taskgo', 'speech-text', 'velvet-bloom', 'sentinel-resq'].map(s => `/projects/${s}`),
   ...['whatsapp-bot', 'auto-typer', 'qr-generator'].map(s => `/tools/${s}`),
   ...['argus', 'hush', 'lifehub', 'tracker', 'cashly', 'workout-tracker', 'java-practice'].map(s => `/building/${s}`)];

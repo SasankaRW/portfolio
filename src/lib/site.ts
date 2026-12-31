@@ -1,6 +1,6 @@
 export const DEFAULT_SITE_URL = 'https://thesasgrid.com';
 export const DEFAULT_OG_IMAGE = '/images/ui/prototype.png';
-export const SITE_NAME = 'sas.grid · Sas’s library';
+export const SITE_NAME = 'SAS.GRID · Sasanka Ravindu';
 export const SITE_SHORT = 'sas.grid';
 export const TITLE_TEMPLATE = `%s · ${SITE_SHORT}`;
 

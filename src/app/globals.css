@@ -1,14 +1,20 @@
-/* Library design tokens (Material 3 Expressive, Sas's house style). */
-:root{
-  --bg:#0b0b0e;--s1:#141416;--s2:#141417;--s3:#1b1b1f;--s4:#232328;
-  --ink:#e2e2e9;--dim:#c4c6d0;--mute:#8e909c;--line:rgba(255,255,255,.07);
-  --pri:#244777;--onpri:#d5e3ff;--acc:#a8c8ff;--onacc:#06305f;
-  --ter:#573e5c;--onter:#f8d8fe;--sec:#34405a;--onsec:#d9e3f8;
-  --ok:#1f4d2e;--onok:#b6f2c3;--gold:#5a4214;--ongold:#ffdea6;--peach:#ffb68f;--sun:#ffd97a;
+/* SAS.GRID theme tokens. The second half keeps the names the inner pages already use. */
+:root{color-scheme:dark;--bg:#0a0d0d;--card:#06110f;--tbar:#0a1f1b;--term:#050807;--ln:#24453f;--a:#f5f5f5;--g:0,255,204;--ink:#f0f0f0;--tx:#bcc9c5;--dim:#8a9b96;--gn:#00ff66;--am:#ffb000;--bl:#35b1ff;--l0:#2b433e;--l1:#3f8a7b;--l2:#00e6b8;--l3:#c9fff1;--l4:#ffb000;--er:#ff8370;
+  --s1:var(--term);--s2:var(--card);--s3:var(--tbar);--s4:color-mix(in srgb,var(--tbar) 78%,var(--l1));
+  --mute:var(--dim);--line:var(--ln);
+  --acc:var(--l2);--onacc:#04120f;--pri:var(--tbar);--onpri:var(--l3);
+  --ter:color-mix(in srgb,var(--am) 9%,var(--card));--onter:var(--am);--onsec:var(--l3);--sec:var(--tbar);
+  --ok:color-mix(in srgb,var(--gn) 14%,var(--card));--onok:var(--gn);--gold:color-mix(in srgb,var(--am) 16%,var(--card));--ongold:var(--am);--peach:var(--er);--sun:var(--am);
   --e:cubic-bezier(.05,.7,.1,1);
-  --r-xl:32px;--r-lg:28px;--r-md:24px;--r-sm:20px;--r-xs:16px;
+  --r-xl:16px;--r-lg:16px;--r-md:14px;--r-sm:12px;--r-xs:10px;
 }
-.lib{background:var(--bg);color:var(--ink);font-family:var(--f-flex),system-ui,sans-serif;font-size:16px;line-height:1.45;min-height:100vh}
+/* Other colour themes, chosen from the taskbar or with the "theme" command. */
+html[data-t=cyan]{--a:#00ffcc;--ln:#1f5148}
+html[data-t=arch]{--bg:#0f1419;--card:#18212a;--tbar:#1f2f3a;--term:#111820;--ln:#3e4c59;--a:#7fd5ea;--g:127,213,234;--l0:#34424e;--l1:#4f8494;--l2:#7fd5ea;--l3:#d6f4fb}
+html[data-t=matrix]{--bg:#050805;--card:#040b04;--tbar:#0a200a;--term:#000;--ln:#1f4a1f;--a:#3be02a;--g:32,194,14;--ink:#d6f5d2;--tx:#a5cda0;--dim:#78a573;--l0:#1f401f;--l1:#2f8a27;--l2:#3be02a;--l3:#c4ffbd;--bl:#3be02a}
+html[data-t=amber]{--bg:#0d0803;--card:#140c04;--tbar:#2a1a06;--term:#0a0602;--ln:#4f3712;--a:#ffb000;--g:255,176,0;--ink:#ffe6b8;--tx:#dcbf8c;--dim:#ad8c5a;--gn:#ffcf5a;--bl:#ff8f4d;--l0:#4d3512;--l1:#96691a;--l2:#ffb000;--l3:#ffe2a0;--l4:#ff6a3d}
+
+.lib{--f-flex:var(--f-plex);font-synthesis-weight:none;background:var(--bg);color:var(--ink);font-family:var(--f-flex),system-ui,sans-serif;font-size:16px;line-height:1.45;min-height:100vh}
 .lib *{box-sizing:border-box;min-width:0}
 :where(.lib) :is(h1,h2,h3,h4,h5,h6){margin:0;font-family:var(--f-flex),system-ui,sans-serif;text-transform:none;text-shadow:none;letter-spacing:normal;color:inherit}
 :where(.lib) p{margin:0}
@@ -25,21 +31,25 @@
 @media (prefers-reduced-motion:reduce){.lib *,.lib *::before,.lib *::after{animation:none!important;transition:none!important}}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:12px;font-weight:650}.skip:focus{top:12px}
 /* buttons, shared across the Library */
-.btn{height:46px;padding:0 22px;border-radius:99px;font-weight:650;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--s4);color:var(--ink);white-space:nowrap;transition:border-radius .35s var(--e),background .2s,scale .2s var(--e)}
-.btn:hover{border-radius:16px}
+.btn{height:46px;padding:0 22px;border-radius:12px;border:1px solid var(--ln)!important;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--s4);color:var(--ink);white-space:nowrap;transition:border-radius .35s var(--e),background .2s,scale .2s var(--e)}
+.btn:hover{border-color:var(--a)!important}
 .btn:active{scale:.97}
 .btn .ms{font-size:20px}
-.btn-fill{background:var(--acc);color:var(--onacc)}
+.btn-fill{background:rgba(var(--g),.16);color:var(--ink);border-color:var(--a)!important}
 .btn-ton{background:rgba(255,255,255,.1);color:var(--ink)}
 .btn[disabled]{opacity:.7;cursor:default}
-.btn[disabled]:hover{border-radius:99px}
 .wrap{max-width:1240px;margin:0 auto;padding:12px 40px 120px}
 @media (max-width:899px){.wrap{padding:8px 16px 100px}.btn{height:44px;padding:0 18px}}
-/* switch off the old theme's grid wallpaper and glow on the new design */
-body.lib{margin:0;background:var(--bg);background-image:none;animation:none;font-family:var(--f-flex),system-ui,sans-serif;line-height:1.45;overflow-x:clip}
+/* the moving grid behind every page */
+@keyframes grid-move{to{background-position:0 40px,40px 0,0 0}}
+@media (prefers-reduced-motion:reduce){body.lib{animation:none}}
+body.lib{margin:0;background:linear-gradient(rgba(var(--g),.055) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(var(--g),.055) 1px,transparent 1px) 0 0/40px 40px,var(--bg);animation:grid-move 20s linear infinite;font-family:var(--f-flex),system-ui,sans-serif;line-height:1.45;overflow-x:clip}
 body.lib::before{content:none}
-.lib ::selection{background:rgba(168,200,255,.3);color:inherit;text-shadow:none}
-/* hidden amber terminal mode (type "amber") */
-body.lib.amber{--bg:#050505;--s2:#110e09;--s3:#18140c;--s4:#211b10;--ink:#ffe6b3;--dim:#d8b77a;--mute:#9a804f;--acc:#ffb000;--onacc:#2b1d00;--pri:#3c2e12;--onpri:#ffd98a;--sec:#2a2416;--onsec:#f3dfb4;--ter:#3a2a10;--onter:#ffe0a8;--ok:#2a3a10;--onok:#e6f5a0;--line:#3c2e12}
-body.lib.amber :is(h1,h2,h3){font-family:var(--f-vt),monospace!important;font-weight:400!important;letter-spacing:0!important;font-stretch:100%!important}
+.lib ::selection{background:rgba(var(--g),.3);color:inherit;text-shadow:none}
 html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+/* headings on the inner pages */
+.lib main :is(h1,h2){font-family:var(--f-vt),monospace!important;font-weight:400!important;letter-spacing:0!important;color:var(--a);text-shadow:0 0 22px rgba(var(--g),.4)}
+.lib main .classic :is(h1,h2){color:inherit;text-shadow:none}
+/* The old home page at /room keeps its own soft colours and type. */
+.lib .classic{--f-flex:var(--f-flex-src);--bg:#0b0b0e;--s1:#141416;--s2:#141417;--s3:#1b1b1f;--s4:#232328;--ink:#e2e2e9;--dim:#c4c6d0;--mute:#8e909c;--line:rgba(255,255,255,.07);--pri:#244777;--onpri:#d5e3ff;--acc:#a8c8ff;--onacc:#06305f;--ter:#573e5c;--onter:#f8d8fe;--sec:#34405a;--onsec:#d9e3f8;--ok:#1f4d2e;--onok:#b6f2c3;--gold:#5a4214;--ongold:#ffdea6;--peach:#ffb68f;--sun:#ffd97a;--r-xl:32px;--r-lg:28px;--r-md:24px;--r-sm:20px;--r-xs:16px;background:var(--bg);color:var(--ink);font-family:var(--f-flex),system-ui,sans-serif}
+.lib main .classic :is(h1,h2){font-family:var(--f-flex),system-ui,sans-serif!important;font-weight:800!important}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { flex, mono, vt323, symbols } from "./fonts";
+import { flex, mono, plex, vt323, symbols } from "./fonts";
 import { TopBar } from "@/components/shell/TopBar";
 import { Footer } from "@/components/shell/Footer";
 
@@ -80,8 +80,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${flex.variable} ${mono.variable} ${vt323.variable} ${symbols.variable}`}>
+    <html lang="en" data-t="min" suppressHydrationWarning className={`${flex.variable} ${mono.variable} ${plex.variable} ${vt323.variable} ${symbols.variable}`}>
       <body className="lib">
+        {/* Set the saved colour theme before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.t=t}catch(e){}" }} />
         <a href="#main-content" className="skip">Skip to content</a>
         <TopBar />
         <main id="main-content">{children}</main>

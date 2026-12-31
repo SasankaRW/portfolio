@@ -3,7 +3,7 @@ import { answer } from '../ask';
 
 test('Java answer matches the site wording and links Velvet Bloom', () => {
   const a = answer('Do you know Java?');
-  expect(a.text).toContain('Java-based systems at DirectFN');
+  expect(a.text).toContain('I use Java at work');
   expect(a.actions.some(x => x.href === '/projects/velvet-bloom')).toBe(true);
 });
 test('hiring points to LinkedIn first', () => {

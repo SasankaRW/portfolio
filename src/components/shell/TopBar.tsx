@@ -3,86 +3,78 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { colomboNow } from '@/lib/colombo';
+import { RESUME } from '@/data/links';
 import { SearchDialog } from './SearchDialog';
-import { LINKEDIN } from '@/data/links';
 import s from './shell.module.css';
 
-export const NAV = [
-  { href: '/tools', label: 'Tools', icon: 'build' },
-  { href: '/building', label: 'Building now', icon: 'construction' },
-  { href: '/research', label: 'Research', icon: 'science' },
-  { href: '/projects', label: 'Projects', icon: 'language' },
-  { href: '/designs', label: 'Designs', icon: 'palette' },
-  { href: '/about', label: 'About', icon: 'person' },
+/* Everything he makes sits under one "Work" menu, so the bar stays short. */
+const WORK = [
+  { href: '/projects', label: 'Projects', text: 'Websites, apps and hardware' },
+  { href: '/building', label: 'Building now', text: 'What I make after hours' },
+  { href: '/tools', label: 'Free tools', text: 'Use or download them' },
+  { href: '/designs', label: 'Designs', text: 'Flyers, labels and screens' },
 ];
+const LINKS = [{ href: '/research', label: 'Research' }, { href: '/about', label: 'About' }];
+
+/** Colombo time and whether he is likely to be awake. Empty until the page is running, so server and browser agree. */
+function Status() {
+  const [now, setNow] = useState<{ time: string; text: string; awake: boolean } | null>(null);
+  useEffect(() => {
+    const tick = () => { const c = colomboNow(); setNow({ time: `${c.h}:${c.m} ${c.ampm}`, text: c.status, awake: !c.status.startsWith('Asleep') }); };
+    tick();
+    const id = setInterval(tick, 20000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className={s.status} data-awake={now?.awake} title={now?.text}>{now && <><i aria-hidden="true" />{now.time}<span> in Colombo</span></>}</span>;
+}
 
 export function TopBar() {
   const path = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [work, setWork] = useState(false);
   const [menu, setMenu] = useState(false);
   const [searchOpen, setSearch] = useState(false);
-  const prog = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null), pill = useRef<HTMLElement>(null);
-  const [hover, setHover] = useState<string | null>(null);
-
-  useEffect(() => {
-    const on = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      setScrolled(scrollY > 10);
-      if (prog.current) prog.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    };
-    on();
-    addEventListener('scroll', on, { passive: true });
-    return () => removeEventListener('scroll', on);
-  }, []);
+  const workRef = useRef<HTMLDivElement>(null);
+  const current = (href: string) => path === href || path.startsWith(href + '/');
+  const close = () => { setWork(false); setMenu(false); };
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.key === '/' && !t.closest('input,textarea,select,[contenteditable]')) { e.preventDefault(); setSearch(true); }
-      if (e.key === 'Escape') { setSearch(false); setMenu(false); }
+      if (e.key === 'Escape') { setSearch(false); setMenu(false); setWork(false); }
     };
+    const away = (e: PointerEvent) => { if (!workRef.current?.contains(e.target as Node)) setWork(false); };
     addEventListener('keydown', key);
-    return () => removeEventListener('keydown', key);
+    addEventListener('pointerdown', away);
+    return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', away); };
   }, []);
 
-
-  const current = (href: string) => path === href || path.startsWith(href + '/');
-  const active = NAV.find(n => current(n.href))?.href;
-  const target = hover ?? active;
-
-  /* The pill slides to the link you point at, and back to the page you are on. */
-  useEffect(() => {
-    const place = () => {
-      const p = pill.current, a = target ? navRef.current?.querySelector<HTMLElement>(`a[href="${target}"]`) : null;
-      if (!p || !a) return;
-      p.style.left = `${a.offsetLeft}px`;
-      p.style.width = `${a.offsetWidth}px`;
-    };
-    place();
-    addEventListener('resize', place);
-    return () => removeEventListener('resize', place);
-  }, [target]);
+  const link = (n: { href: string; label: string }) => <Link key={n.href} href={n.href} onClick={close} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</Link>;
 
   return (
     <>
-      <header className={`${s.bar} ${scrolled ? s.sc : ''}`}>
-        <i ref={prog} className={s.prog} aria-hidden="true" />
-        <Link href="/" className={s.logo} aria-label="Home"><span className={s.lg}>SG</span><span className={s.name}>Sasanka Ravindu</span></Link>
-        <nav ref={navRef} className={s.links} aria-label="Sections" onMouseLeave={() => setHover(null)}>
-          <i ref={pill} className={s.pill} data-pill data-on={!!target} aria-hidden="true" />
-          {NAV.map(n => <Link key={n.href} href={n.href} aria-current={current(n.href) ? 'page' : undefined} data-under={n.href === target || undefined} onMouseEnter={() => setHover(n.href)} onFocus={() => setHover(n.href)} onBlur={() => setHover(null)}>{n.label}</Link>)}
+      <header className={s.bar}>
+        <Link href="/" className={s.logo} aria-label="SAS.GRID home" onClick={close}>SAS.GRID</Link>
+        <nav className={s.links} aria-label="Main">
+          <div ref={workRef} className={s.work} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setWork(false); }}>
+            <button onClick={() => setWork(w => !w)} aria-expanded={work} data-on={WORK.some(w => current(w.href)) || undefined}>Work<span className={s.arrow} aria-hidden="true">▾</span></button>
+            {work && <div className={s.drop}>{WORK.map(n => <Link key={n.href} href={n.href} onClick={close} aria-current={current(n.href) ? 'page' : undefined}><b>{n.label}</b><span>{n.text}</span></Link>)}</div>}
+          </div>
+          {LINKS.map(link)}
+          <a href={RESUME} target="_blank" rel="noopener">Resume</a>
         </nav>
-        <button className={s.search} onClick={() => setSearch(true)} aria-label="Search everything"><Icon name="search" /><span>Search</span><kbd>/</kbd></button>
-        <a className={s.cta} href={LINKEDIN} target="_blank" rel="noopener">Say hello</a>
-        <button className={s.menuBtn} onClick={() => setMenu(m => !m)} aria-expanded={menu} aria-label="Menu"><Icon name={menu ? 'close' : 'menu'} /></button>
+        <button className={s.search} onClick={() => setSearch(true)} aria-label="Search everything"><Icon name="search" /><span>Search my work</span><kbd>/</kbd></button>
+        <Status />
+        <Link className={s.cta} href="/contact" onClick={close}>Say hello</Link>
+        <button className={s.menuBtn} onClick={() => setMenu(m => !m)} aria-expanded={menu}>{menu ? 'Close' : 'Menu'}</button>
       </header>
       {menu && (
-        <div className={s.sheet}>
-          <Link href="/" onClick={() => setMenu(false)}><Icon name="home" />Home</Link>
-          {NAV.map(n => <Link key={n.href} href={n.href} onClick={() => setMenu(false)} aria-current={current(n.href) ? 'page' : undefined}><Icon name={n.icon} />{n.label}</Link>)}
-          <a className={s.sheetCta} href={LINKEDIN} target="_blank" rel="noopener">Say hello</a>
-        </div>
+        <nav className={s.sheet} aria-label="Menu">
+          {[{ href: '/', label: 'Home' }, ...WORK, ...LINKS].map(n => <Link key={n.href} href={n.href} onClick={close} aria-current={(n.href === '/' ? path === '/' : current(n.href)) ? 'page' : undefined}>{n.label}</Link>)}
+          <a href={RESUME} target="_blank" rel="noopener">Resume</a>
+          <Link className={s.sheetCta} href="/contact" onClick={close}>Say hello</Link>
+        </nav>
       )}
       {searchOpen && <SearchDialog onClose={() => setSearch(false)} />}
     </>
