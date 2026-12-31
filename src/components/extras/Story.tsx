@@ -58,7 +58,7 @@ export function Story() {
             <g className={`${s.orb} ${s.orbB}`}><circle cx="60" cy="48" r="44" fill="none" stroke="rgba(248,216,254,.2)" strokeWidth="1.5" /><circle cx="60" cy="4" r="5" fill="#b6f2c3" /></g>
           </svg>
           <p>My home AI helper. Phone app 1.12 just added a home screen widget and a “You’re home” card.</p>
-          <div className={s.meta}><span>v0.10.1</span><span>Open source</span></div>
+          <div className={s.meta}><span>v0.10.1</span></div>
         </article>
 
         <article className={`${s.thread} ${s.t3}`}>

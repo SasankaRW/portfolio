@@ -50,6 +50,7 @@ export function deskHtml(d: DeskData) {
     ['run sentinel', 'Drive a rover'],
     ['who are you', 'Who are you?'],
     ['surprise', 'Surprise me'],
+    ['guestbook', 'Sign the guestbook'],
     ['help', 'Help'],
   ]
     .map(([c, t]) => `<button type="button" data-cmd="${c}">${t}</button>`)

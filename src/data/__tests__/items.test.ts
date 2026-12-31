@@ -22,8 +22,9 @@ describe('items', () => {
   test('Cashly links to its public source', () => {
     expect(bySlug('cashly')!.source).toBe('https://github.com/SasankaRW/finance-tracking');
   });
-  test('Argus links to its public source', () => {
-    expect(bySlug('argus')!.source).toBe('https://github.com/SasankaRW/argus');
+  test('Argus has no source link while its repository is not public', () => {
+    expect(bySlug('argus')!.source).toBeUndefined();
+    expect(bySlug('argus')!.action).toBeUndefined();
   });
   test('no copy overclaims', () => {
     const text = JSON.stringify(items).toLowerCase();

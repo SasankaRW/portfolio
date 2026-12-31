@@ -1,67 +1,26 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { escapeHtml, isBot, isEmail, oneLine, sendToOwner, tooMany, visitor } from '@/lib/mail';
 
 export async function POST(request: Request) {
-    try {
-        const { name, email, message } = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object') return NextResponse.json({ error: 'Bad request' }, { status: 400 });
+  if (isBot(body)) return NextResponse.json({ message: 'Email sent successfully' });
 
-        if (!name || !email || !message) {
-            return NextResponse.json(
-                { error: 'Missing required fields' },
-                { status: 400 }
-            );
-        }
+  const name = oneLine(body.name, 100);
+  const email = oneLine(body.email, 200);
+  const message = typeof body.message === 'string' ? body.message.trim().slice(0, 5000) : '';
+  if (!name || !message || !isEmail(email)) return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+  if (tooMany(`contact ${visitor(request)}`)) return NextResponse.json({ error: 'Too many messages' }, { status: 429 });
 
-        const apiKey = process.env.RESEND_API_KEY;
-
-        // Check availability of API Key
-        if (!apiKey || apiKey.includes('your_api_key_here')) {
-            console.warn('⚠️ RESEND_API_KEY is missing or invalid.');
-            return NextResponse.json(
-                {
-                    message: 'Configuration Error: RESEND_API_KEY is missing. Please check .env.local file.'
-                },
-                { status: 500 }
-            );
-        }
-
-        try {
-            const data = await resend.emails.send({
-                from: 'Portfolio Contact <onboarding@resend.dev>', // Use default until user configures custom domain
-                to: 'sasankarw@gmail.com', // Explicitly set to user's email
-                replyTo: email,
-                subject: `[Portfolio] New Message from ${name}`,
-                html: `
-                    <div style="font-family: monospace; color: #333; padding: 20px;">
-                        <h2>New Contact Form Submission</h2>
-                        <p><strong>Name:</strong> ${name}</p>
-                        <p><strong>Email:</strong> ${email}</p>
-                        <hr/>
-                        <p><strong>Message:</strong></p>
-                        <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px;">${message}</pre>
-                    </div>
-                `
-            });
-
-            if (data.error) {
-                console.error('Resend API Error:', data.error);
-                return NextResponse.json({ error: data.error.message }, { status: 500 });
-            }
-
-            return NextResponse.json({ message: 'Email sent successfully', id: data.data?.id }, { status: 200 });
-
-        } catch (emailError: any) {
-            console.error('Resend Send Error:', emailError);
-            return NextResponse.json({ error: emailError.message }, { status: 500 });
-        }
-
-    } catch (error) {
-        console.error('Request processing error:', error);
-        return NextResponse.json(
-            { error: 'Internal Server Error' },
-            { status: 500 }
-        );
-    }
+  try {
+    const sent = await sendToOwner({
+      replyTo: email,
+      subject: `[Portfolio] New message from ${name}`,
+      html: `<p><b>From:</b> ${escapeHtml(name)} (${escapeHtml(email)})</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+    });
+    return sent ? NextResponse.json({ message: 'Email sent successfully' }) : NextResponse.json({ error: 'Could not send' }, { status: 500 });
+  } catch (e) {
+    console.error('Contact form error:', e);
+    return NextResponse.json({ error: 'Could not send' }, { status: 500 });
+  }
 }

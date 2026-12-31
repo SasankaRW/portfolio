@@ -215,33 +215,62 @@ export function initDesk(root, DATA, leave) {
     );
     return 'From 2022 to now, newest first.';
   };
-  V.contact = () => {
-    pane(
-      'contact',
-      `<h2>Say hello</h2><p class="lead">Tell me what you’re working on, or ask about anything here.</p><form class="cf"><label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="bt">Send message</button><p class="q" role="status"></p></form><dl class="mt"><dt>Email</dt><dd><a href="mailto:${MAIL}">${MAIL}</a></dd><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/sasankaravindu" target="_blank" rel="noopener">sasankaravindu</a></dd><dt>GitHub</dt><dd><a href="https://github.com/SasankaRW" target="_blank" rel="noopener">SasankaRW</a></dd></dl>`,
-      'contact',
-    );
-    const f = last.querySelector('form'),
-      o = f.querySelector('.q'),
+  // Posts a form as JSON and says how it went.
+  const sendForm = (f, url, done, failed) => {
+    const o = f.querySelector('.q'),
       b = f.querySelector('.bt');
     f.onsubmit = async e => {
       e.preventDefault();
       b.disabled = true;
       o.textContent = 'Sending...';
       try {
-        const r = await fetch('/api/contact', {
+        const r = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(f))),
         });
-        if (!r.ok) throw 0;
-        f.reset();
-        o.innerHTML = '<b class="gn">Sent.</b> Thank you, I’ll reply soon.';
+        if (r.ok) {
+          f.reset();
+          o.innerHTML = done;
+        } else o.innerHTML = r.status === 429 ? '<span class="er">That’s a lot of messages.</span> Please wait ten minutes.' : failed;
       } catch {
-        o.innerHTML = '<span class="er">That didn’t send.</span> Please email me instead, the address is below.';
+        o.innerHTML = failed;
       }
       b.disabled = false;
     };
+  };
+  const guests = (text = '') => {
+    pane(
+      'guestbook',
+      `<h2>Guestbook</h2><p class="lead">Leave one line. I read each one before it shows here.</p><form class="cf gf"><label>Your name<input name="name" required maxlength="30" autocomplete="nickname"></label><label>Your line<input name="text" required maxlength="120" value="${esc(text.slice(0, 120))}"></label><input name="website" class="hp0" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="bt">Leave it here</button><p class="q" role="status"></p></form>${
+        DATA.guestbook.length
+          ? `<ul class="gb">${DATA.guestbook.map(g => `<li><span class="p">${esc(g.name)}&gt;</span> ${esc(g.text)}<time>${esc(g.date)}</time></li>`).join('')}</ul>`
+          : '<p class="gb0">Nobody has signed yet. You could be the first.</p>'
+      }`,
+    );
+    sendForm(
+      last.querySelector('form'),
+      '/api/guestbook',
+      '<b class="gn">Got it, thank you.</b> It will show up here once I’ve read it.',
+      '<span class="er">That didn’t send.</span> Please try again in a little while.',
+    );
+    return DATA.guestbook.length
+      ? `${DATA.guestbook.length} ${DATA.guestbook.length === 1 ? 'line' : 'lines'} so far. Add yours.`
+      : 'Be the first to sign.';
+  };
+  V.guestbook = () => guests();
+  V.contact = () => {
+    pane(
+      'contact',
+      `<h2>Say hello</h2><p class="lead">Tell me what you’re working on, or ask about anything here.</p><form class="cf"><label>Your name<input name="name" required autocomplete="name"></label><label>Your email<input name="email" type="email" required autocomplete="email"></label><label>Message<textarea name="message" rows="5" required></textarea></label><input name="website" class="hp0" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="bt">Send message</button><p class="q" role="status"></p></form><dl class="mt"><dt>Email</dt><dd><a href="mailto:${MAIL}">${MAIL}</a></dd><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/sasankaravindu" target="_blank" rel="noopener">sasankaravindu</a></dd><dt>GitHub</dt><dd><a href="https://github.com/SasankaRW" target="_blank" rel="noopener">SasankaRW</a></dd></dl>`,
+      'contact',
+    );
+    sendForm(
+      last.querySelector('form'),
+      '/api/contact',
+      '<b class="gn">Sent.</b> Thank you, I’ll reply soon.',
+      '<span class="er">That didn’t send.</span> Please email me instead, the address is below.',
+    );
     return 'Say hello.';
   };
   V.help = () => {
@@ -250,6 +279,7 @@ export function initDesk(root, DATA, leave) {
       ['demos', 'Programs you can try here'],
       ['path', 'My jobs, study and wins'],
       ['contact', 'Send me a message'],
+      ['guestbook', 'Leave one line for others to see'],
       ['find python', 'Search everything'],
       ['theme amber', 'Change the colours'],
       ['snake', 'A game on my commits'],
@@ -528,6 +558,7 @@ export function initDesk(root, DATA, leave) {
     if (c === 'pwd') return pr().slice(0, -1);
     if ((c === 'open' || c === 'run' || c === 'cat') && V[q.toLowerCase()]) c = q.toLowerCase();
     else c = ALIAS[c] || c;
+    if (c === 'sign' || (c === 'guestbook' && q)) return guests(q);
     if (c === 'open') return open(q.replace(/\.(exe|txt)$/i, ''));
     if (c === 'find') return find(q);
     if (c === 'qr') return qr(q);

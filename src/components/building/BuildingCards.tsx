@@ -14,11 +14,11 @@ export function ArgusCard({ item }: { item: Item }) {
       <Link href={hrefOf(item)} className={s.cover} aria-label={item.name} />
       <CanvasDemo kind="orbit" className={s.orb} />
       <div className={s.bigTx}>
-        <div className={s.meta}><span className={s.chipDark}>In progress</span><span className={s.chipDark}>{item.version}</span><span className={s.chipDark}>Open source</span></div>
+        <div className={s.meta}><span className={s.chipDark}>In progress</span><span className={s.chipDark}>{item.version}</span>{item.source && <span className={s.chipDark}>Open source</span>}</div>
         <b>{item.name}</b>
         <p>{item.summary}</p>
         <div className={s.log}><small>Latest changes</small><ul>{item.log?.map(l => <li key={l}>{l}</li>)}</ul></div>
-        <div className={s.acts}><a className={s.lightBtn} href={item.source} target="_blank" rel="noopener"><Icon name="code" />Source code</a></div>
+        {item.source && <div className={s.acts}><a className={s.lightBtn} href={item.source} target="_blank" rel="noopener"><Icon name="code" />Source code</a></div>}
       </div>
     </article>
   );
@@ -37,7 +37,7 @@ export function MiniCard({ item }: { item: Item }) {
 export function FollowCard() {
   return (
     <a className={s.follow} href={GITHUB} target="_blank" rel="noopener">
-      <span><b>Follow along</b>Argus is open source. New tools and releases land on GitHub first.</span>
+      <span><b>Follow along</b>New tools and releases land on GitHub first.</span>
       <Icon name="arrow_forward" />
     </a>
   );

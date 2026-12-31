@@ -1,5 +1,6 @@
 /* Everything the terminal desktop shows, gathered on the server from the same data the other pages use. */
 import { items, type Item } from '@/data/items';
+import { guestbook, type GuestLine } from '@/data/guestbook';
 import { jobs, wins, education } from '@/data/path';
 import type { Contributions, Release } from '@/lib/github';
 
@@ -16,6 +17,7 @@ export interface GridMonth {
   total: number;
 }
 export interface DeskData {
+  guestbook: GuestLine[];
   items: DeskItem[];
   jobs: { role: string; company: string; dates: string }[];
   wins: typeof wins;
@@ -35,8 +37,6 @@ const PAGE: Record<Item['kind'], string> = {
   Hardware: '/projects',
   Design: '/designs',
 };
-/* Argus is left without a link here because its repository was not public when this was written. */
-const NO_LINK = ['argus'];
 
 export function pagePath(i: Pick<Item, 'slug' | 'kind'>) {
   if (i.kind === 'Research') return `/research#${i.slug}`;
@@ -76,6 +76,7 @@ export function toMonths(c: Pick<Contributions, 'weeks' | 'asOf'>): GridMonth[] 
 export function deskData(contributions: Contributions, releases: Release[]): DeskData {
   const grid = toMonths(contributions);
   return {
+    guestbook,
     items: items.map(i => {
       const link = i.action?.href?.startsWith('http') ? i.action.href : i.source;
       return {
@@ -91,7 +92,7 @@ export function deskData(contributions: Contributions, releases: Release[]): Des
         log: i.log,
         image: i.image,
         path: pagePath(i),
-        href: NO_LINK.includes(i.slug) ? undefined : link,
+        href: link,
       };
     }),
     jobs: jobs.map(({ role, company, dates }) => ({ role, company, dates })),
