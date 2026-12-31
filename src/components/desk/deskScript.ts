@@ -6,6 +6,7 @@ import { RESUME } from '@/data/links';
 import { colomboNow } from '@/lib/colombo';
 import { DESK_OPEN } from '@/lib/deskLink';
 import { RUNS, esc } from './deskHtml';
+import { VERBS, fromShell, toShell } from './shell';
 import { CALM, makeDemos, qrSvg, wait } from './demos';
 
 const MAIL = 'sasankarw@gmail.com',
@@ -87,6 +88,7 @@ export function initDesk(root, DATA, leave) {
       w.className = 'win fl';
       w.dataset.f = file;
       w.dataset.k = ++Z;
+      w.dataset.pid = 1000 + Z * 4;
       w.tabIndex = -1;
       w.setAttribute('role', 'dialog');
       w.setAttribute('aria-label', title);
@@ -139,13 +141,28 @@ export function initDesk(root, DATA, leave) {
   // Designs are shown as pictures only. The name is still there for screen readers.
   const wall = L =>
     `<ul class="wall">${L.map(i => `<li><button type="button" data-cmd="open ${i.slug}" aria-label="${esc(i.name)}" title="${esc(i.name)}"><img src="${pic(i.image, 640)}" alt="${esc(i.name)}"></button></li>`).join('')}</ul>`;
+  // A folder listing in the style of "dir". Sizes are the real size of each entry's text.
+  const ext = i => (i.kind === 'Design' ? 'png' : i.kind === 'Research' && !DM[i.slug] ? 'pdf' : 'exe');
+  const day = DATA.asOf.split('-').reverse().join('/');
+  const listing = (where, L, dirs = []) => {
+    const size = i => JSON.stringify(i).length,
+      row = (mid, name) => `${SM.matches ? '' : day + '  '}${mid}  ${name}`,
+      pad = n => n.toLocaleString('en').padStart(SM.matches ? 5 : 8);
+    return `<pre> Volume in drive C is SAS_GRID\n Directory of C:\\${where}\n\n${[
+      ...dirs.map(d => row('&lt;DIR&gt;   ', btn(d, d))),
+      ...L.map(i => row(pad(size(i)), btn('open ' + i.slug, `${i.slug}.${ext(i)}`))),
+    ].join(
+      '\n',
+    )}\n\n${pad(L.length)} File(s)  ${L.reduce((a, i) => a + size(i), 0).toLocaleString('en')} bytes${dirs.length ? `\n${pad(dirs.length)} Dir(s)` : ''}</pre>`;
+  };
   V.home = () => {
+    const n = WN.length;
     while (WN.length) shut(WN[0]);
     stop();
     grid();
     scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' });
     address();
-    return 'Back to the desktop.';
+    return n ? `SUCCESS: ${n} ${n === 1 ? 'window' : 'windows'} closed.` : 'INFO: No windows are open.';
   };
   const RD0 = () =>
     `Every character is a day. ${TOT.toLocaleString('en')} commits up to ${ASOF}. <span class="gn">▲</span> is a new version. ${btn('snake', 'Play snake on it')}`;
@@ -194,12 +211,12 @@ export function initDesk(root, DATA, leave) {
     V[s] = () => {
       const L = inSec(s);
       pane(s, `<h2>${TT[s]}</h2><p class="lead">${SAY[s]}</p>${s === 'designs' ? wall(L) : rows(L)}`, s, '/' + s);
-      return `${L.length} ${s === 'building' ? 'builds' : s === 'research' ? 'papers' : s}. Pick one to open it.`;
+      return listing(s, L);
     };
   V.demos = () => {
     const L = RUNS.map(s => I.find(i => i.slug === s)).filter(Boolean);
     pane('demos', `<h2>Try a demo</h2><p class="lead">Small versions of my projects that run right here.</p>${rows(L)}`);
-    return `${L.length} programs you can try.`;
+    return listing('*.exe', L);
   };
   // The same career list serves both the About window and the path command.
   const career = () => {
@@ -219,7 +236,7 @@ export function initDesk(root, DATA, leave) {
       'about',
       '/about',
     );
-    return 'That’s me.';
+    return `<pre>${esc('Sasanka Ravindu\nSoftware engineer, Sri Lanka\n\nFreelancing since 2022. Builds his own tools, researches\ndeepfake detection, and is probably near a basketball court.')}</pre>`;
   };
   V.path = () => {
     pane(
@@ -228,7 +245,9 @@ export function initDesk(root, DATA, leave) {
       'path',
       '/about',
     );
-    return 'From 2022 to now, newest first.';
+    const J = DATA.jobs,
+      id = t => [...t].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
+    return `<pre>${J.map((j, i) => `${i >= J.length - 2 ? '| *' : '* |'} <span class="am">${(id(j.role + j.company + j.dates) >>> 0).toString(16).padStart(8, '0').slice(0, 7)}</span> ${esc(j.role)}, ${esc(j.company)}`).join('\n')}</pre>`;
   };
   // Posts a form as JSON and says how it went.
   const sendForm = (f, url, done, failed) => {
@@ -301,11 +320,14 @@ export function initDesk(root, DATA, leave) {
       ['qr thesasgrid.com', 'Make a QR code'],
       ['room', 'My old home page'],
       ['sleep', 'The screensaver'],
+      ['tasklist', 'What’s open right now'],
+      ['ping thesasgrid.com', 'Time my server, for real'],
+      ['systeminfo', 'About this system'],
       ['clear', 'Clean the terminal'],
     ];
     pane(
       'help',
-      `<h2>Help</h2><p class="lead">You never have to type. Tap anything, here or on the desktop.</p><dl class="hp">${H.map(([c, t]) => `<dt>${btn(c, c)}</dt><dd>${t}</dd>`).join('')}</dl><p class="lead">You can also ask in plain words, like ${btn('what do you do with java', 'what do you do with java')}. A few commands aren’t listed.</p>`,
+      `<h2>Help</h2><p class="lead">You never have to type. Tap anything, here or on the desktop.</p><dl class="hp">${H.map(([c, t]) => `<dt>${btn(c, esc(toShell(c)))}</dt><dd>${t}</dd>`).join('')}</dl><p class="lead">You can also ask in plain words, like ${btn('what do you do with java', 'what do you do with java')}. A few commands aren’t listed.</p>`,
     );
     return 'Tap one, or ask me in plain words.';
   };
@@ -317,7 +339,7 @@ export function initDesk(root, DATA, leave) {
       I.find(x => n(x.slug) === k || n(x.name) === k) ||
       I.find(x => n(x.slug).startsWith(k) || n(x.name).startsWith(k)) ||
       I.find(x => n(x.name).includes(k));
-    if (!i) return `<span class="er">Nothing here is called “${esc(q)}”.</span> Try ${btn('find ' + q, 'find ' + esc(q))}`;
+    if (!i) return `<span class="er">The system cannot find the file ${esc(q)}.</span><br>Try ${btn('find ' + q, toShell('find ' + esc(q)))}`;
     const s = Object.keys(SEC).find(z => SEC[z].includes(i.kind)),
       L = inSec(s),
       nx = L[(L.indexOf(i) + 1) % L.length],
@@ -327,7 +349,7 @@ export function initDesk(root, DATA, leave) {
       move = `<nav class="mv" aria-label="More ${TT[s]}"><button type="button" class="bt alt" data-cmd="open ${pv.slug}">← Previous</button><button type="button" class="bt alt" data-cmd="${s}">All ${TT[s].toLowerCase()}</button><button type="button" class="bt alt" data-cmd="open ${nx.slug}">Next →</button></nav>`;
     if (s === 'designs') {
       pane(`${s}/${i.slug}`, `<figure class="big1"><img src="${pic(a, 1920)}" alt="${esc(i.name)}"></figure>${move}`, s);
-      return 'Opened the picture.';
+      return `Opening ${i.slug}.png`;
     }
     const facts = [
       ['Runs on', esc(i.platform)],
@@ -345,8 +367,9 @@ export function initDesk(root, DATA, leave) {
       s,
     );
     const de = last.querySelector('.demo');
-    if (de) return DM[i.slug](de);
-    return `Opened ${esc(i.name)}.`;
+    const pid = last.dataset.pid,
+      up1 = `[${pid}] ${i.slug}.${ext(i)} started`;
+    return de ? `${up1}<br>${DM[i.slug](de)}` : up1;
   };
   const find = q => {
     const k = q.toLowerCase().trim();
@@ -356,7 +379,7 @@ export function initDesk(root, DATA, leave) {
       'find',
       `<h2>${esc(q)}</h2><p class="lead">${L.length ? `${L.length} ${L.length === 1 ? 'thing uses or mentions' : 'things use or mention'} it.` : 'Nothing matches that word yet.'}</p>${rows(L)}`,
     );
-    return `${L.length} found.`;
+    return `<pre>${L.map(i => `${btn('open ' + i.slug, `${i.slug}.${ext(i)}`)}: ${esc(i.summary)}`).join('\n') || 'No lines match.'}</pre>`;
   };
   const qr = q => {
     if (!q) return 'QR of what? Try ' + btn('qr thesasgrid.com', 'qr thesasgrid.com');
@@ -554,20 +577,74 @@ export function initDesk(root, DATA, leave) {
     const plain = /^(who|what|where|when|why|how|do|does|did|are|is|can|could|will|tell|hi|hello|hey)$/.test(c) && r.length;
     if (plain) c = '?ask';
     if (c === 'rm') return wipe();
-    if (c === 'ls' || c === 'dir') {
+    if (c === 'dir') {
       const d = q || dir;
-      if (!d) return `<pre> Directory of C:\\\n\n${[...Object.keys(SEC), 'path', 'contact'].map(x => '&lt;DIR&gt;   ' + btn(x, x)).join('\n')}</pre>`;
-      if (!SEC[d]) return `<span class="er">There is no folder called “${esc(d)}”.</span>`;
-      return `<pre> Directory of C:\\${d}\n\n${inSec(d)
-        .map(i => '        ' + btn('open ' + i.slug, i.slug + '.exe'))
-        .join('\n')}\n\n${inSec(d).length} File(s)</pre>`;
+      if (!d) return listing('', [], Object.keys(SEC));
+      return SEC[d] ? listing(d, inSec(d)) : '<span class="er">File Not Found</span>';
     }
     if (c === 'cd') {
-      if (!q || /^(\.\.|~|\/|\\)$/.test(q)) dir = '';
+      if (!q || q === '\\') dir = '';
       else if (SEC[q]) dir = q;
-      else return `<span class="er">There is no folder called “${esc(q)}”.</span>`;
+      else return '<span class="er">The system cannot find the path specified.</span>';
       $('#pr').textContent = pr();
       return '';
+    }
+    if (c === 'tree')
+      return `<pre>Folder PATH listing for volume SAS_GRID\nC:.\n${Object.keys(SEC)
+        .map((d, k, A) => {
+          const end = k === A.length - 1,
+            L = inSec(d);
+          return `${end ? '└' : '├'}───${btn(d, d)}\n${L.map((i, m) => `${end ? ' ' : '│'}   ${m === L.length - 1 ? '└' : '├'}───${btn('open ' + i.slug, i.slug)}`).join('\n')}`;
+        })
+        .join('\n')}</pre>`;
+    if (c === 'tasklist')
+      return `<pre>Image Name                 PID  Status\n========================= ===== =========\n${[['terminal.exe', 1000, 'Running'], ...WN.map(w => [w.dataset.f.toLowerCase(), w.dataset.pid, w.hidden ? 'Minimised' : 'Running'])].map(([a, b, d]) => `${esc(a).slice(0, 25).padEnd(25)} ${String(b).padStart(5)} ${d}`).join('\n')}</pre>`;
+    if (c === 'kill') {
+      const w = WN.find(x => x.dataset.h === q || x.dataset.h.startsWith(q));
+      if (!w) return `<span class="er">ERROR: The process "${esc(q)}.exe" not found.</span>`;
+      const id = w.dataset.pid;
+      shut(w);
+      return `SUCCESS: The process "${esc(q)}.exe" with PID ${id} has been terminated.`;
+    }
+    if (c === 'ver') return 'SAS.GRID.OS [Version 4.0.0]';
+    if (c === 'hostname') return 'SAS-GRID';
+    if (c === 'echo') return q ? esc(q) : 'ECHO is on.';
+    if (c === 'ipconfig') return 'I don’t look up your address. It’s none of my business.';
+    if (c === 'git') return '<span class="er">git: only the log is public.</span> Try ' + btn('path', 'git log --graph');
+    if (c === 'usage') return `The syntax of the command is incorrect. Try ${btn('help', 'help')}`;
+    if (c === 'systeminfo') {
+      const up = Math.round(performance.now() / 1000);
+      return `<pre>${[
+        ['Host Name', 'SAS-GRID'],
+        ['OS Name', 'SAS.GRID.OS 4.0.0'],
+        ['Registered Owner', 'Sasanka Ravindu'],
+        ['Time Zone', 'Asia/Colombo'],
+        ['Programs', `${RUNS.length} you can run`],
+        ['Commits', `${TOT.toLocaleString('en')} in 12 months`],
+        ['Your screen', `${innerWidth} x ${innerHeight}`],
+        ['Up time', `${Math.floor(up / 60)} min ${up % 60} s`],
+      ]
+        .map(([a, b]) => `${(a + ':').padEnd(19)}${b}`)
+        .join('\n')}</pre>`;
+    }
+    if (c === 'ping') {
+      const host = (q || '').toLowerCase().replace(/^https?:\/\/|\/$/g, '');
+      if (!/^(www\.)?thesasgrid\.com$|^localhost$|^sas-grid$/.test(host))
+        return `<span class="er">Ping request could not find host ${esc(host || '""')}.</span> I can only reach ${btn('ping thesasgrid.com', 'thesasgrid.com')}.`;
+      const T = [];
+      put(`Pinging ${esc(host)}:`);
+      for (let k = 0; k < 4 && !ac_.signal.aborted; k++) {
+        const t = performance.now();
+        try {
+          await fetch('/robots.txt?ping=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+          T.push(Math.max(1, Math.round(performance.now() - t)));
+          put(`Reply from ${esc(host)}: time=${T[T.length - 1]}ms`).className = 'tight';
+        } catch {
+          put('Request timed out.').className = 'tight';
+        }
+        await wait(350);
+      }
+      return `Packets: Sent = 4, Received = ${T.length}, Lost = ${4 - T.length}${T.length ? `<br>Minimum = ${Math.min(...T)}ms, Maximum = ${Math.max(...T)}ms, Average = ${Math.round(T.reduce((a, b) => a + b, 0) / T.length)}ms` : ''}`;
     }
     if (c === 'pwd') return pr().slice(0, -1);
     if ((c === 'open' || c === 'run' || c === 'cat') && V[q.toLowerCase()]) c = q.toLowerCase();
@@ -582,7 +659,7 @@ export function initDesk(root, DATA, leave) {
     if (c === 'sleep') {
       slp = Date.now();
       sleep();
-      return 'Good night.';
+      return 'Hibernating...';
     }
     if (c === 'run') return q ? open(q) : V.demos();
     if (c === 'room') {
@@ -593,7 +670,7 @@ export function initDesk(root, DATA, leave) {
       const s = RUNS[(Math.random() * RUNS.length) | 0];
       return open(s);
     }
-    if (c === 'whoami') return 'A visitor with good taste. To see who I am, type ' + btn('path', 'path');
+    if (c === 'whoami') return 'sas-grid\\visitor<br>To see who I am, try ' + btn('about', 'type about.txt');
     if (c === 'sudo')
       return /hire/.test(q) ? (V.contact(), 'Permission granted.') : 'You didn’t say the magic word. It starts with h and ends with ire.';
     if (c === 'coffee') return "<pre>    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----'</pre>Here’s your Java.";
@@ -615,9 +692,9 @@ export function initDesk(root, DATA, leave) {
             .join(' ')
         );
     }
-    const W = [...Object.keys(V), 'open', 'find', 'qr', 'theme', 'snake'],
+    const W = [...VERBS, ...Object.keys(V), 'snake'],
       g = W.map(w => [dist(w, c), w]).sort((a, b) => a[0] - b[0])[0];
-    return `<span class="er">I’m not sure what “${esc(s.trim())}” means.</span> ${g[0] < 3 ? 'Did you mean ' + btn(g[1], g[1]) + '?' : 'Try ' + btn('help', 'help')}`;
+    return `<span class="er">'${esc(s.trim().split(/\s+/)[0])}' is not recognized as an internal or external command, operable program or batch file.</span><br>${g[0] < 3 ? 'Did you mean ' + btn(g[1], g[1]) + '?' : 'Try ' + btn('help', 'help') + ', or ask me in plain words.'}`;
   };
   const dist = (a, b) => {
     const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
@@ -644,13 +721,27 @@ export function initDesk(root, DATA, leave) {
     hp = H.length;
     $('#in').value = '';
     gh();
-    if (s.trim().toLowerCase() === 'clear' || s.trim() === 'cls') {
+    const what = fromShell(s);
+    if (what.toLowerCase() === 'clear') {
       log.innerHTML = '';
       return;
     }
     put(`<span class="p">${esc(pr())}</span> ${esc(s)}`).className = 'c';
-    const r = await run(s);
-    r && put(r);
+    const r = await run(what);
+    if (r) {
+      // Longer output arrives line by line, as it would in a real window.
+      const m = /^<pre>([\s\S]*)<\/pre>$/.exec(r);
+      if (!m) put(r);
+      else {
+        const e = put(''),
+          rows = m[1].split('\n');
+        for (let k = 1; k <= rows.length; k++) {
+          e.innerHTML = `<pre>${rows.slice(0, k).join('\n')}</pre>`;
+          $('#sh0').scrollTop = 1e6;
+          if (rows.length > 3) await wait(Math.min(28, 420 / rows.length));
+        }
+      }
+    }
     $('#sh0').scrollTop = 1e6;
   };
   on(root, 'click', async e => {
@@ -668,12 +759,12 @@ export function initDesk(root, DATA, leave) {
     e.preventDefault();
     if (busy) return;
     busy = 1;
-    const s = b.dataset.cmd;
+    const s = toShell(b.dataset.cmd, x => I.some(i => i.slug === x && i.kind === 'Design'));
     $('#in').value = '';
     for (const c of s) {
       $('#in').value += c;
       gh();
-      await wait(Math.min(16, 180 / s.length));
+      await wait(Math.min(26, 380 / s.length) * (0.5 + Math.random()));
     }
     await wait(40);
     await go(s);
@@ -684,19 +775,12 @@ export function initDesk(root, DATA, leave) {
     go($('#in').value);
   };
   const WL = () => [
+      ...VERBS,
+      ...['demos', 'about', 'path', 'contact', 'guestbook', 'room', 'snake', 'surprise'].map(x => toShell(x)),
+      ...Object.keys(SEC).flatMap(x => ['start ' + x, 'cd ' + x, 'dir ' + x]),
+      ...I.map(i => `start ${i.slug}.${ext(i)}`),
+      ...TH.map(t => 'color ' + t),
       ...Object.keys(V),
-      'open ',
-      'run ',
-      'find ',
-      'qr ',
-      'snake',
-      'sleep',
-      'ls',
-      ...Object.keys(DM).map(x => 'run ' + x),
-      'cd ',
-      ...Object.keys(SEC).flatMap(x => ['cd ' + x, 'ls ' + x]),
-      ...TH.map(t => 'theme ' + t),
-      ...I.map(i => 'open ' + i.slug),
     ],
     gh = () => {
       const v = $('#in').value,
@@ -718,13 +802,13 @@ export function initDesk(root, DATA, leave) {
       gh();
     }
   };
-  addEventListener('keydown', e => {
+  on(window, 'keydown', e => {
     const K = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    if (e.target.closest?.('.demo')) return;
+    if (e.key === '/' || e.target.closest?.('.demo, header, [aria-modal]')) return;
     if (game && K) {
       e.preventDefault();
       game.turn(...K);
-    } else if (game && e.key === 'Escape') go('home');
+    } else if (game && e.key === 'Escape') go('taskkill /f /im *');
     else if (e.key === 'Escape' && top_()) shut(top_());
     else if (
       e.key.length === 1 &&
@@ -879,8 +963,8 @@ export function initDesk(root, DATA, leave) {
       localStorage.setItem('booted', 1);
     } catch {}
     if (ac_.signal.aborted) return;
-    put('Hello, and welcome. This is a real terminal, but you don’t need to know any commands.');
-    put('Tap a button below, or ask me something in plain words.');
+    put('SAS.GRID.OS [Version 4.0.0]<br>(c) 2026 Sasanka Ravindu. All rights reserved.');
+    put('New here? Tap a button below, or ask me something in plain words.');
     const from = () => {
       const h = decodeURIComponent(location.hash.slice(1));
       quiet = 1;
@@ -894,7 +978,7 @@ export function initDesk(root, DATA, leave) {
       quiet = 0;
     };
     on(window, 'popstate', from);
-    on(window, DESK_OPEN, e => go(e.detail));
+    on(window, DESK_OPEN, e => go(toShell(e.detail)));
     if (location.hash) from();
     else if (!SM.matches) $('#in').focus({ preventScroll: true });
   })();
