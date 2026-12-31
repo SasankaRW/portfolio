@@ -2,7 +2,9 @@
 // @ts-nocheck
 // Runs the terminal desktop: windows, commands, the commit grid and the taskbar. Ported from the approved preview.
 import { answer } from '@/lib/ask';
+import { RESUME } from '@/data/links';
 import { colomboNow } from '@/lib/colombo';
+import { DESK_OPEN } from '@/lib/deskLink';
 import { RUNS, esc } from './deskHtml';
 import { CALM, makeDemos, qrSvg, wait } from './demos';
 
@@ -199,7 +201,8 @@ export function initDesk(root, DATA, leave) {
     pane('demos', `<h2>Try a demo</h2><p class="lead">Small versions of my projects that run right here.</p>${rows(L)}`);
     return `${L.length} programs you can try.`;
   };
-  V.path = () => {
+  // The same career list serves both the About window and the path command.
+  const career = () => {
     const G = (a, b) => `<span class="g" aria-hidden="true">${a}</span><div>${b}</div>`,
       J = DATA.jobs;
     let h = '';
@@ -207,9 +210,21 @@ export function initDesk(root, DATA, leave) {
       const f = i >= J.length - 2;
       h += `<li class="${f ? 'f' : 'm'}">${G('', `<h3>${esc(j.role)}, ${esc(j.company)}</h3><small>${esc(j.dates)}</small>`)}</li>`;
     });
+    return `<ol class="gl">${h}</ol><h3 class="sp">Study</h3><dl>${DATA.education.map(e => `<dt>${esc(e.title)}</dt><dd>${esc(e.detail)}</dd>`).join('')}</dl><h3 class="sp">Wins</h3><dl>${DATA.wins.map(e => `<dt>${esc(e.title)}</dt><dd>${esc(e.detail)}</dd>`).join('')}</dl>`;
+  };
+  V.about = () => {
+    pane(
+      'about',
+      `<h2>About me</h2><p class="lead">I’m Sasanka, a software engineer in Sri Lanka. I started freelancing in 2022. Outside work I build my own tools, research deepfake detection, and spend a lot of time around basketball.</p><div class="acts"><button type="button" class="bt" data-cmd="contact">Say hello</button><a class="bt alt" href="${RESUME}" target="_blank" rel="noopener">Resume</a></div><h3>My path</h3>${career()}`,
+      'about',
+      '/about',
+    );
+    return 'That’s me.';
+  };
+  V.path = () => {
     pane(
       'path',
-      `<h2>My path</h2><p class="lead">My work as a commit history. The second line is freelance work, running alongside.</p><ol class="gl">${h}</ol><h3 class="sp">Study</h3><dl>${DATA.education.map(e => `<dt>${esc(e.title)}</dt><dd>${esc(e.detail)}</dd>`).join('')}</dl><h3 class="sp">Wins</h3><dl>${DATA.wins.map(e => `<dt>${esc(e.title)}</dt><dd>${esc(e.detail)}</dd>`).join('')}</dl>`,
+      `<h2>My path</h2><p class="lead">My work as a commit history. The second line is freelance work, running alongside.</p>${career()}`,
       'path',
       '/about',
     );
@@ -513,7 +528,6 @@ export function initDesk(root, DATA, leave) {
     play: 'demos',
     demo: 'demos',
     programs: 'demos',
-    about: 'path',
     work: 'projects',
     cv: 'path',
     resume: 'path',
@@ -880,6 +894,7 @@ export function initDesk(root, DATA, leave) {
       quiet = 0;
     };
     on(window, 'popstate', from);
+    on(window, DESK_OPEN, e => go(e.detail));
     if (location.hash) from();
     else if (!SM.matches) $('#in').focus({ preventScroll: true });
   })();

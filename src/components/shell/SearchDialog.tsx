@@ -1,9 +1,10 @@
 'use client';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { search } from '@/lib/search';
 import { hrefOf } from '@/data/items';
+import { openInDesk } from '@/lib/deskLink';
 import { Icon } from '@/components/ui/Icon';
 import s from './shell.module.css';
 
@@ -14,11 +15,12 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const path = usePathname();
   const results = search(q).slice(0, 7);
 
   useEffect(() => { input.current?.focus(); }, []);
 
-  const go = (i: number) => { const r = results[i]; if (r) { router.push(hrefOf(r)); onClose(); } };
+  const go = (i: number) => { const r = results[i]; if (r) { onClose(); if (path === '/') openInDesk(`open ${r.slug}`); else router.push(hrefOf(r)); } };
 
   return (
     <div className={s.overlay} onClick={e => { if (e.target === e.currentTarget) onClose(); }} role="dialog" aria-modal="true" aria-label="Search">

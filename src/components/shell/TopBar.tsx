@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { deskClick } from '@/lib/deskLink';
 import { colomboNow } from '@/lib/colombo';
 import { RESUME } from '@/data/links';
 import { SearchDialog } from './SearchDialog';
@@ -37,6 +38,7 @@ export function TopBar() {
   const workRef = useRef<HTMLDivElement>(null);
   const current = (href: string) => path === href || path.startsWith(href + '/');
   const close = () => { setWork(false); setMenu(false); };
+  const go = (href: string) => (e: React.MouseEvent) => { deskClick(e, path, href); close(); };
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -50,7 +52,7 @@ export function TopBar() {
     return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', away); };
   }, []);
 
-  const link = (n: { href: string; label: string }) => <Link key={n.href} href={n.href} onClick={close} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</Link>;
+  const link = (n: { href: string; label: string }) => <Link key={n.href} href={n.href} onClick={go(n.href)} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</Link>;
 
   return (
     <>
@@ -59,21 +61,21 @@ export function TopBar() {
         <nav className={s.links} aria-label="Main">
           <div ref={workRef} className={s.work} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setWork(false); }}>
             <button onClick={() => setWork(w => !w)} aria-expanded={work} data-on={WORK.some(w => current(w.href)) || undefined}>Work<span className={s.arrow} aria-hidden="true">▾</span></button>
-            {work && <div className={s.drop}>{WORK.map(n => <Link key={n.href} href={n.href} onClick={close} aria-current={current(n.href) ? 'page' : undefined}><b>{n.label}</b><span>{n.text}</span></Link>)}</div>}
+            {work && <div className={s.drop}>{WORK.map(n => <Link key={n.href} href={n.href} onClick={go(n.href)} aria-current={current(n.href) ? 'page' : undefined}><b>{n.label}</b><span>{n.text}</span></Link>)}</div>}
           </div>
           {LINKS.map(link)}
           <a href={RESUME} target="_blank" rel="noopener">Resume</a>
         </nav>
         <button className={s.search} onClick={() => setSearch(true)} aria-label="Search everything"><Icon name="search" /><span>Search my work</span><kbd>/</kbd></button>
         <Status />
-        <Link className={s.cta} href="/contact" onClick={close}>Say hello</Link>
+        <Link className={s.cta} href="/contact" onClick={go('/contact')}>Say hello</Link>
         <button className={s.menuBtn} onClick={() => setMenu(m => !m)} aria-expanded={menu}>{menu ? 'Close' : 'Menu'}</button>
       </header>
       {menu && (
         <nav className={s.sheet} aria-label="Menu">
-          {[{ href: '/', label: 'Home' }, ...WORK, ...LINKS].map(n => <Link key={n.href} href={n.href} onClick={close} aria-current={(n.href === '/' ? path === '/' : current(n.href)) ? 'page' : undefined}>{n.label}</Link>)}
+          {[{ href: '/', label: 'Home' }, ...WORK, ...LINKS].map(n => <Link key={n.href} href={n.href} onClick={go(n.href)} aria-current={(n.href === '/' ? path === '/' : current(n.href)) ? 'page' : undefined}>{n.label}</Link>)}
           <a href={RESUME} target="_blank" rel="noopener">Resume</a>
-          <Link className={s.sheetCta} href="/contact" onClick={close}>Say hello</Link>
+          <Link className={s.sheetCta} href="/contact" onClick={go('/contact')}>Say hello</Link>
         </nav>
       )}
       {searchOpen && <SearchDialog onClose={() => setSearch(false)} />}

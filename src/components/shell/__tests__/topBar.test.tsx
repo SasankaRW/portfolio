@@ -24,3 +24,23 @@ test('the Work menu opens, lists every kind of work, and Escape closes it', () =
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(work.getAttribute('aria-expanded')).toBe('false');
 });
+
+test('on the home page a link opens a window, and elsewhere it stays a normal link', () => {
+  const opened: string[] = [];
+  const on = (e: Event) => opened.push((e as CustomEvent<string>).detail);
+  window.addEventListener('desk:open', on);
+  path = '/';
+  const { unmount } = render(<TopBar />);
+  fireEvent.click(screen.getByRole('link', { name: 'Research' }));
+  expect(opened).toEqual(['research']);
+  fireEvent.click(screen.getByRole('button', { name: /^Work/ }));
+  fireEvent.click(screen.getByRole('link', { name: /Projects/ }));
+  expect(opened).toEqual(['research', 'projects']);
+  unmount();
+  path = '/tools';
+  render(<TopBar />);
+  screen.getByRole('link', { name: 'About' }).addEventListener('click', e => e.preventDefault());
+  fireEvent.click(screen.getByRole('link', { name: 'About' }));
+  expect(opened).toHaveLength(2);
+  window.removeEventListener('desk:open', on);
+});
